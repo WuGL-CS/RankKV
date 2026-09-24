@@ -1,0 +1,19 @@
+{
+  "version": "v2",
+  "source": "default",
+  "strategy": "rankkv_dynamic_per_layer",
+  "run_dirs": [],
+  "n_layer_values": 0,
+  "bin_edges": [
+    0.24,
+    0.28,
+    0.32
+  ],
+  "delta_tiers": [
+    1.0,
+    0.95,
+    0.9,
+    0.85
+  ],
+  "note": "v2 quartile defaults (adaptive+guard v2); recalibrate via calibrate_keep_gini_bins.py --version v2 when headroom JSON is available."
+}

@@ -1,0 +1,8 @@
+model_path: /data/models/Meta-Llama-3.1-8B-Instruct
+gpu_id: 1
+rankkv:
+  delta: 0.9
+  sink_size: null
+  local_size: null
+  gamma: [0.6, 0.4]
+  mu_max_hint: null

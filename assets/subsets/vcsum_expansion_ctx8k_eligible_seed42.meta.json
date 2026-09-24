@@ -1,0 +1,157 @@
+{
+  "dataset": "vcsum",
+  "n": 128,
+  "seed": 42,
+  "smoke_max_length": 16384,
+  "ner_lang": "zh",
+  "entity_metric": "extract_factual_units_zh",
+  "filter": {
+    "min_reference_tokens": 50,
+    "min_reference_entities": 5,
+    "min_context_tokens": 8000,
+    "coverage_threshold": 0.6
+  },
+  "counts": {
+    "candidate_pool_size": 128,
+    "selected": 128,
+    "no_truncation": 128,
+    "truncated_answerable": 0
+  },
+  "sha256": "a44a42dd6e050a7ddfa5094be4c933a2d54e507b76eb9b0eebcb7aabace72910",
+  "subset_file": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/vcsum_expansion_ctx8k_eligible_seed42.txt",
+  "chosen_summary": [
+    {
+      "sample_id": "010af761fc833349d1e232ee3ba1269bf288f371f06aafaf",
+      "dataset": "vcsum",
+      "answer_tokens": 230,
+      "answer_entity_count": 38,
+      "context_tokens": 9698,
+      "prompt_tokens": 9723,
+      "reference_fact_coverage_under_4k": 0.5526315789473685,
+      "reference_fact_coverage_under_8k": 0.8947368421052632,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "02577493310fd4fbdbf5b9bcfa3a12d511a474d2000c78e7",
+      "dataset": "vcsum",
+      "answer_tokens": 238,
+      "answer_entity_count": 48,
+      "context_tokens": 9969,
+      "prompt_tokens": 9994,
+      "reference_fact_coverage_under_4k": 0.7083333333333334,
+      "reference_fact_coverage_under_8k": 0.9375,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "0300c0593dace6633eeaa0f706451263ee665e1574e6ea31",
+      "dataset": "vcsum",
+      "answer_tokens": 94,
+      "answer_entity_count": 26,
+      "context_tokens": 13124,
+      "prompt_tokens": 13149,
+      "reference_fact_coverage_under_4k": 0.6153846153846154,
+      "reference_fact_coverage_under_8k": 0.9615384615384616,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "04577c48b20bdc20b9ddb6f8c6a7d74ac36801650977969f",
+      "dataset": "vcsum",
+      "answer_tokens": 115,
+      "answer_entity_count": 29,
+      "context_tokens": 14133,
+      "prompt_tokens": 14158,
+      "reference_fact_coverage_under_4k": 0.6896551724137931,
+      "reference_fact_coverage_under_8k": 0.9310344827586207,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "0c99db6d59964424eb2ba16665b243445d4121f17d134cf2",
+      "dataset": "vcsum",
+      "answer_tokens": 227,
+      "answer_entity_count": 42,
+      "context_tokens": 9785,
+      "prompt_tokens": 9810,
+      "reference_fact_coverage_under_4k": 0.6190476190476191,
+      "reference_fact_coverage_under_8k": 0.8809523809523809,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "10e70e27487fb171e36c424d3b5185d696e291e5a126581f",
+      "dataset": "vcsum",
+      "answer_tokens": 126,
+      "answer_entity_count": 20,
+      "context_tokens": 15499,
+      "prompt_tokens": 15524,
+      "reference_fact_coverage_under_4k": 0.35,
+      "reference_fact_coverage_under_8k": 0.6,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "1153a267c83b038c22f096aefc859ac73b79282e0132e66e",
+      "dataset": "vcsum",
+      "answer_tokens": 216,
+      "answer_entity_count": 44,
+      "context_tokens": 12150,
+      "prompt_tokens": 12175,
+      "reference_fact_coverage_under_4k": 0.7272727272727273,
+      "reference_fact_coverage_under_8k": 0.9772727272727273,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "12584ee0e2d11017b149401dda5fef0925d31b759e6c0720",
+      "dataset": "vcsum",
+      "answer_tokens": 260,
+      "answer_entity_count": 51,
+      "context_tokens": 14670,
+      "prompt_tokens": 14695,
+      "reference_fact_coverage_under_4k": 0.5686274509803921,
+      "reference_fact_coverage_under_8k": 0.8823529411764706,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "13e72990d93ff7a66f93de4933f18903c0cca5036f2e6daa",
+      "dataset": "vcsum",
+      "answer_tokens": 250,
+      "answer_entity_count": 47,
+      "context_tokens": 19173,
+      "prompt_tokens": 16382,
+      "reference_fact_coverage_under_4k": 0.7446808510638298,
+      "reference_fact_coverage_under_8k": 0.9574468085106383,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "14a2115039b3d9033f315a5d4af43f02ce48f3e5b8277e77",
+      "dataset": "vcsum",
+      "answer_tokens": 201,
+      "answer_entity_count": 26,
+      "context_tokens": 19010,
+      "prompt_tokens": 16382,
+      "reference_fact_coverage_under_4k": 0.6153846153846154,
+      "reference_fact_coverage_under_8k": 0.8846153846153846,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "162788b7202ca1cb341689cda72d00a4a046af40718227ac",
+      "dataset": "vcsum",
+      "answer_tokens": 190,
+      "answer_entity_count": 33,
+      "context_tokens": 8307,
+      "prompt_tokens": 8332,
+      "reference_fact_coverage_under_4k": 0.5757575757575758,
+      "reference_fact_coverage_under_8k": 0.8484848484848485,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "197d4a9a74918578c86b6503133d2d796110146d7844eb3b",
+      "dataset": "vcsum",
+      "answer_tokens": 225,
+      "answer_entity_count": 42,
+      "context_tokens": 19359,
+      "prompt_tokens": 16382,
+      "reference_fact_coverage_under_4k": 0.6666666666666666,
+      "reference_fact_coverage_under_8k": 0.9285714285714286,
+      "_truncation_status": "no_truncation"
+    }
+  ],
+  "subset_file_rel": "results/phase1/subsets/vcsum_expansion_ctx8k_eligible_seed42.txt"
+}

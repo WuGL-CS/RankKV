@@ -1,0 +1,174 @@
+{
+  "dataset": "meetingbank",
+  "n": 454,
+  "seed": 42,
+  "split": "all",
+  "split_counts": {
+    "train": 362,
+    "test": 41,
+    "validation": 51
+  },
+  "smoke_max_length": 16384,
+  "filter": {
+    "min_reference_tokens": 50,
+    "min_reference_entities": 5,
+    "min_context_tokens": 8000,
+    "coverage_threshold": 0.6
+  },
+  "counts": {
+    "candidate_pool_size": 454,
+    "selected": 454,
+    "no_truncation": 454,
+    "truncated_answerable": 0
+  },
+  "sha256": "522a8ea3ec38a1ce8bbb1d8cce1513406b6a13397bc1eb40259b57707ee988e0",
+  "subset_file": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/meetingbank_expansion_ctx8k_eligible_seed42.txt",
+  "chosen_summary": [
+    {
+      "sample_id": "0026a39f527fc57d5c164e22ff5b2be4129934c64422f74d",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 95,
+      "answer_entity_count": 9,
+      "context_tokens": 12222,
+      "prompt_tokens": 12245,
+      "reference_fact_coverage_under_4k": 0.3333333333333333,
+      "reference_fact_coverage_under_8k": 0.47619047619047616,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "009af393d78995980022037f80d797f536f6c2e712cd3f7f",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 156,
+      "answer_entity_count": 14,
+      "context_tokens": 13228,
+      "prompt_tokens": 13251,
+      "reference_fact_coverage_under_4k": 0.46511627906976744,
+      "reference_fact_coverage_under_8k": 0.6046511627906976,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "02135c3dd98b2e556efd3eab879b4615cafd2e9fe859cc3c",
+      "dataset": "meetingbank",
+      "meetingbank_split": "test",
+      "answer_tokens": 135,
+      "answer_entity_count": 15,
+      "context_tokens": 13367,
+      "prompt_tokens": 13390,
+      "reference_fact_coverage_under_4k": 0.391304347826087,
+      "reference_fact_coverage_under_8k": 0.5,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "02ae9f6e0ce5f2a1ed49a2ee6bddb95a72b07b767b71a8ed",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 106,
+      "answer_entity_count": 14,
+      "context_tokens": 8330,
+      "prompt_tokens": 8353,
+      "reference_fact_coverage_under_4k": 0.7142857142857143,
+      "reference_fact_coverage_under_8k": 0.7714285714285715,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "04047da6636680c6a900a5b6621d842e8b1f2153e4e7aeac",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 149,
+      "answer_entity_count": 11,
+      "context_tokens": 11648,
+      "prompt_tokens": 11671,
+      "reference_fact_coverage_under_4k": 0.4666666666666667,
+      "reference_fact_coverage_under_8k": 0.5,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "041ea11168e9c56d3996e8d56ec400456356f55ce6455ae8",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 202,
+      "answer_entity_count": 9,
+      "context_tokens": 18679,
+      "prompt_tokens": 16382,
+      "reference_fact_coverage_under_4k": 0.5238095238095238,
+      "reference_fact_coverage_under_8k": 0.5714285714285714,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "04ee261adb9971a757665a21b1b8793afdf7bc8d684a858d",
+      "dataset": "meetingbank",
+      "meetingbank_split": "test",
+      "answer_tokens": 206,
+      "answer_entity_count": 22,
+      "context_tokens": 10816,
+      "prompt_tokens": 10839,
+      "reference_fact_coverage_under_4k": 0.4444444444444444,
+      "reference_fact_coverage_under_8k": 0.4444444444444444,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "050def34b209641f902021fc57870fecd1949cc0e738c27b",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 66,
+      "answer_entity_count": 5,
+      "context_tokens": 8529,
+      "prompt_tokens": 8552,
+      "reference_fact_coverage_under_4k": 0.7058823529411765,
+      "reference_fact_coverage_under_8k": 0.7647058823529411,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "051727622d3d8502b8aebbd13b5c8d05f9af5d425638b62d",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 132,
+      "answer_entity_count": 10,
+      "context_tokens": 8106,
+      "prompt_tokens": 8129,
+      "reference_fact_coverage_under_4k": 1.0,
+      "reference_fact_coverage_under_8k": 1.0,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "05d9108f23dabd820dcb04ca7f197feb4508ddc18b6661aa",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 182,
+      "answer_entity_count": 10,
+      "context_tokens": 12454,
+      "prompt_tokens": 12477,
+      "reference_fact_coverage_under_4k": 0.47368421052631576,
+      "reference_fact_coverage_under_8k": 0.5,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "05e0ba707ac5b73984a90dcfb5767a27d8cff8f8e8a99528",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 109,
+      "answer_entity_count": 7,
+      "context_tokens": 10930,
+      "prompt_tokens": 10952,
+      "reference_fact_coverage_under_4k": 0.5714285714285714,
+      "reference_fact_coverage_under_8k": 0.6190476190476191,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "06084c51e1b498a605b8507bced55f720d64090b9f0829c4",
+      "dataset": "meetingbank",
+      "meetingbank_split": "train",
+      "answer_tokens": 146,
+      "answer_entity_count": 13,
+      "context_tokens": 19482,
+      "prompt_tokens": 16382,
+      "reference_fact_coverage_under_4k": 0.34782608695652173,
+      "reference_fact_coverage_under_8k": 0.4782608695652174,
+      "_truncation_status": "no_truncation"
+    }
+  ],
+  "note": "all-splits pool for KV-compression FRI headroom; RankKV does not fine-tune on MeetingBank text. Domain=civic council meetings (near QMSum but not ICSI).",
+  "subset_file_rel": "results/phase1/subsets/meetingbank_expansion_ctx8k_eligible_seed42.txt"
+}

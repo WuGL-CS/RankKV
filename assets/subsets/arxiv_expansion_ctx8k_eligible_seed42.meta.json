@@ -1,0 +1,176 @@
+{
+  "dataset": "arxiv",
+  "source": "ccdv/arxiv-summarization (document)",
+  "n": 1793,
+  "eligible_pool_before_cap": 1793,
+  "seed": 42,
+  "split": "test_val",
+  "split_counts": {
+    "validation": 907,
+    "test": 886
+  },
+  "smoke_max_length": 16384,
+  "max_samples": 0,
+  "filter": {
+    "min_reference_tokens": 50,
+    "min_reference_entities": 5,
+    "min_context_tokens": 8000,
+    "coverage_threshold": 0.6
+  },
+  "counts": {
+    "candidate_pool_size": 1793,
+    "selected": 1793,
+    "no_truncation": 1793,
+    "truncated_answerable": 0
+  },
+  "sha256": "d0a1bee8989cbd5dd13bac9128a6d4bef0505bf8fd3559a83f572b68d4ed07f9",
+  "subset_file": "rankkv/results/phase1/subsets/arxiv_expansion_ctx8k_eligible_seed42.txt",
+  "chosen_summary": [
+    {
+      "sample_id": "0016504de87a694700777d67bd57ad6139e27324f2f8b6b5",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 358,
+      "answer_entity_count": 13,
+      "context_tokens": 13565,
+      "prompt_tokens": 13369,
+      "reference_fact_coverage_under_4k": 0.47368421052631576,
+      "reference_fact_coverage_under_8k": 0.631578947368421,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "001af8d2234ee8910681b69d6c584207cc663c699d0b9165",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 222,
+      "answer_entity_count": 11,
+      "context_tokens": 8799,
+      "prompt_tokens": 8760,
+      "reference_fact_coverage_under_4k": 0.3,
+      "reference_fact_coverage_under_8k": 0.5,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "0036b968fe49062dfd696416d8e076ed6cb24ff580521e52",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 219,
+      "answer_entity_count": 7,
+      "context_tokens": 8641,
+      "prompt_tokens": 8609,
+      "reference_fact_coverage_under_4k": 1.0,
+      "reference_fact_coverage_under_8k": 1.0,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "003e0d9742c2bd80772ed4fb5fc9f8e90811d5c182185827",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 192,
+      "answer_entity_count": 5,
+      "context_tokens": 9809,
+      "prompt_tokens": 9794,
+      "reference_fact_coverage_under_4k": 0.7857142857142857,
+      "reference_fact_coverage_under_8k": 0.7857142857142857,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "0092111a79560b4e4cf834da646cb7da5510c3ea0af81d7a",
+      "dataset": "arxiv",
+      "arxiv_split": "test",
+      "answer_tokens": 234,
+      "answer_entity_count": 6,
+      "context_tokens": 19256,
+      "prompt_tokens": 16303,
+      "reference_fact_coverage_under_4k": 0.7142857142857143,
+      "reference_fact_coverage_under_8k": 0.7142857142857143,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "00be0e3f8be818989978e640d1621bc9828075235138c105",
+      "dataset": "arxiv",
+      "arxiv_split": "test",
+      "answer_tokens": 235,
+      "answer_entity_count": 5,
+      "context_tokens": 16275,
+      "prompt_tokens": 16090,
+      "reference_fact_coverage_under_4k": 0.625,
+      "reference_fact_coverage_under_8k": 0.75,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "00d919c36871365447bd5943b817a3102ba1620272958e04",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 209,
+      "answer_entity_count": 10,
+      "context_tokens": 13245,
+      "prompt_tokens": 13188,
+      "reference_fact_coverage_under_4k": 0.75,
+      "reference_fact_coverage_under_8k": 0.75,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "00e21c90094b0ac8d2a40af0193f78bf6e66c3572a9cd798",
+      "dataset": "arxiv",
+      "arxiv_split": "test",
+      "answer_tokens": 247,
+      "answer_entity_count": 6,
+      "context_tokens": 13665,
+      "prompt_tokens": 13417,
+      "reference_fact_coverage_under_4k": 0.6363636363636364,
+      "reference_fact_coverage_under_8k": 0.7272727272727273,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "0155e15dcf9795b4b27d99845be6c1bfa94664f14446066e",
+      "dataset": "arxiv",
+      "arxiv_split": "test",
+      "answer_tokens": 173,
+      "answer_entity_count": 7,
+      "context_tokens": 11748,
+      "prompt_tokens": 11711,
+      "reference_fact_coverage_under_4k": 0.5294117647058824,
+      "reference_fact_coverage_under_8k": 0.5294117647058824,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "018cacfaa6e1ff3a44f8b420f9c3640665d811c6adc2fd1d",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 339,
+      "answer_entity_count": 19,
+      "context_tokens": 13453,
+      "prompt_tokens": 13403,
+      "reference_fact_coverage_under_4k": 0.25,
+      "reference_fact_coverage_under_8k": 0.25,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "019d652da65a99974a7482cff9f974c9fc101d28bd430182",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 294,
+      "answer_entity_count": 7,
+      "context_tokens": 22680,
+      "prompt_tokens": 15440,
+      "reference_fact_coverage_under_4k": 0.6,
+      "reference_fact_coverage_under_8k": 0.7,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "024c5f934f4bd0341d5668072688ade669dac0f7bf6c67ba",
+      "dataset": "arxiv",
+      "arxiv_split": "validation",
+      "answer_tokens": 296,
+      "answer_entity_count": 8,
+      "context_tokens": 14606,
+      "prompt_tokens": 14405,
+      "reference_fact_coverage_under_4k": 0.47058823529411764,
+      "reference_fact_coverage_under_8k": 0.5294117647058824,
+      "_truncation_status": "no_truncation"
+    }
+  ],
+  "note": "Scientific long-doc summarization (article→abstract). Domain ≠ meeting/gov. FRI H0 stop-loss if H2O FRI damage ≤0 (MeetingBank pattern).",
+  "subset_file_rel": "rankkv/results/phase1/subsets/arxiv_expansion_ctx8k_eligible_seed42.txt"
+}

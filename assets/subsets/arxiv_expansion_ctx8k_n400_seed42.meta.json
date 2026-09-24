@@ -1,0 +1,17 @@
+{
+  "dataset": "arxiv",
+  "role": "v2_working_set",
+  "n": 400,
+  "seed": 42,
+  "nested": {
+    "n200": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/arxiv_expansion_ctx8k_n200_seed42.txt",
+    "n200_size": 200,
+    "eligible": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/arxiv_expansion_ctx8k_eligible_seed42.txt",
+    "eligible_size": 1793,
+    "contains_n200": true,
+    "subset_of_eligible": true
+  },
+  "sha256": "b5d60077a7d60b37fe68231a69a9d49b6a606e4b6e09930ed31c83dca545dada",
+  "subset_file": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/arxiv_expansion_ctx8k_n400_seed42.txt",
+  "note": "V2 cube working set (charter scheme B). Promotion anchor remains full-eligible 1793; do not narrate n=400 as eligible n."
+}

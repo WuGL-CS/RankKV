@@ -1,0 +1,10 @@
+torch>=2.7.1
+transformers>=4.53.2
+accelerate>=1.10.1
+datasets>=4.0.0
+spacy>=3.8.0
+matplotlib>=3.10.0
+numpy>=2.3.0
+ragas>=0.2.0
+qafacteval>=0.1.0
+pytest>=8.0.0

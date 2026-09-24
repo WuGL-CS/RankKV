@@ -1,0 +1,22 @@
+.env.judge
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+.history/
+.pytest_cache/
+
+# Secrets / local env
+.env
+.env.*
+!.env.judge.example
+
+# Heavy / non-repro dumps
+results/
+experiments/phase1_bgap/
+**/__pycache__/
+*.csv
+*.pt
+*.bin
+*.safetensors
+wandb/

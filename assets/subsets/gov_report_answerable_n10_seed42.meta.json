@@ -1,0 +1,111 @@
+{
+  "dataset": "gov_report",
+  "n": 10,
+  "seed": 42,
+  "smoke_max_length": 15360,
+  "filter": {
+    "min_reference_tokens": 50,
+    "min_reference_entities": 5,
+    "coverage_threshold": 0.6,
+    "drop_unanswerable": false,
+    "min_context_tokens": 0
+  },
+  "counts": {
+    "candidate_pool_size": 99,
+    "selected": 10,
+    "no_truncation": 10,
+    "truncated_answerable": 0
+  },
+  "chosen_summary": [
+    {
+      "sample_id": "b2fe8963e0f2c588e236ef7b7eaafd3334407c176e9db530",
+      "answer_tokens": 716,
+      "answer_entity_count": 48,
+      "prompt_tokens": 5595,
+      "reference_fact_coverage_under_4k": 0.7083333333333334,
+      "reference_fact_coverage_under_8k": 0.7083333333333334,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "81d4538e2ed46409ef2da09c7229d82d94dec1b4487d3481",
+      "answer_tokens": 839,
+      "answer_entity_count": 119,
+      "prompt_tokens": 2775,
+      "reference_fact_coverage_under_4k": 0.6050420168067226,
+      "reference_fact_coverage_under_8k": 0.6050420168067226,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "b80f0f072c417b7475ceaee6fa5c2f708d36a7d31a2570a4",
+      "answer_tokens": 690,
+      "answer_entity_count": 58,
+      "prompt_tokens": 10180,
+      "reference_fact_coverage_under_4k": 0.7413793103448276,
+      "reference_fact_coverage_under_8k": 0.7413793103448276,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "869b783e558515d3f1f318298e103eb58c947be52d085c71",
+      "answer_tokens": 875,
+      "answer_entity_count": 63,
+      "prompt_tokens": 8594,
+      "reference_fact_coverage_under_4k": 0.7936507936507936,
+      "reference_fact_coverage_under_8k": 0.7936507936507936,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "64783ddf48e7a912be7c5d5b7e10f3ac6cad81444d8aff62",
+      "answer_tokens": 655,
+      "answer_entity_count": 24,
+      "prompt_tokens": 15244,
+      "reference_fact_coverage_under_4k": 0.7916666666666666,
+      "reference_fact_coverage_under_8k": 0.7916666666666666,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "d4f5454b64bf353d6cb971ab69def4910ee970b07733fe60",
+      "answer_tokens": 909,
+      "answer_entity_count": 64,
+      "prompt_tokens": 6347,
+      "reference_fact_coverage_under_4k": 0.640625,
+      "reference_fact_coverage_under_8k": 0.640625,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "717196b201b32c40650297b1168ac3e629cdae29538b8cd4",
+      "answer_tokens": 814,
+      "answer_entity_count": 90,
+      "prompt_tokens": 14612,
+      "reference_fact_coverage_under_4k": 0.6555555555555556,
+      "reference_fact_coverage_under_8k": 0.6555555555555556,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "b90ab633bbaa4cdfda68a50708893ed002d6501ee51935b2",
+      "answer_tokens": 622,
+      "answer_entity_count": 42,
+      "prompt_tokens": 7698,
+      "reference_fact_coverage_under_4k": 0.7380952380952381,
+      "reference_fact_coverage_under_8k": 0.7380952380952381,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "883edf7565d5edca481345d4c0362e08adbcc64a9a665794",
+      "answer_tokens": 699,
+      "answer_entity_count": 31,
+      "prompt_tokens": 9634,
+      "reference_fact_coverage_under_4k": 0.7096774193548387,
+      "reference_fact_coverage_under_8k": 0.7096774193548387,
+      "_truncation_status": "no_truncation"
+    },
+    {
+      "sample_id": "cbeec70bcfb72047d4e6c61220081a119adaa31560983e53",
+      "answer_tokens": 682,
+      "answer_entity_count": 67,
+      "prompt_tokens": 10872,
+      "reference_fact_coverage_under_4k": 0.7910447761194029,
+      "reference_fact_coverage_under_8k": 0.7910447761194029,
+      "_truncation_status": "no_truncation"
+    }
+  ]
+}

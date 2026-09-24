@@ -1,0 +1,167 @@
+{
+  "dataset": "squality",
+  "split": "test",
+  "n": 241,
+  "seed": 42,
+  "smoke_max_length": 8192,
+  "filter": {
+    "min_reference_tokens": 50,
+    "min_reference_entities": 5,
+    "coverage_threshold": 0.6,
+    "min_context_tokens": 0
+  },
+  "counts": {
+    "candidate_pool_size": 241,
+    "selected": 241,
+    "no_truncation": 241,
+    "truncated_answerable": 0
+  },
+  "sha256": "6e9a3a05bc52133b6bc421755406f4669130ce9b77ff645269931143def12910",
+  "subset_file": "/home/wuguoli/Repository/RankKV-ai/rankkv/results/phase1/subsets/squality_expansion_full_eligible_seed42.txt",
+  "chosen_summary": [
+    {
+      "sample_id": "007650ab2e6daacdfa9f8e8bae5f7a0c3b87fbdef72babda",
+      "dataset": "squality",
+      "answer_tokens": 159,
+      "answer_entity_count": 10,
+      "context_tokens": 6840,
+      "prompt_tokens": 6876,
+      "reference_fact_coverage_under_4k": 0.75,
+      "reference_fact_coverage_under_8k": 0.75,
+      "_truncation_status": "no_truncation",
+      "question": "What is the relationship between Judith and Patti Gray?"
+    },
+    {
+      "sample_id": "00a39714dcafe63b535c0eadba98912017804027359628af",
+      "dataset": "squality",
+      "answer_tokens": 297,
+      "answer_entity_count": 9,
+      "context_tokens": 7375,
+      "prompt_tokens": 7406,
+      "reference_fact_coverage_under_4k": 0.7857142857142857,
+      "reference_fact_coverage_under_8k": 0.8571428571428571,
+      "_truncation_status": "no_truncation",
+      "question": "Who or what is the Lorelei?"
+    },
+    {
+      "sample_id": "01695f2fb2076da597d992346f11ea25814ca6cd1689d2ca",
+      "dataset": "squality",
+      "answer_tokens": 559,
+      "answer_entity_count": 29,
+      "context_tokens": 7524,
+      "prompt_tokens": 7557,
+      "reference_fact_coverage_under_4k": 0.43478260869565216,
+      "reference_fact_coverage_under_8k": 0.43478260869565216,
+      "_truncation_status": "no_truncation",
+      "question": "What is the plot of the story?"
+    },
+    {
+      "sample_id": "018547915c89b555bdf3085c766eef3c5e688fe959479319",
+      "dataset": "squality",
+      "answer_tokens": 284,
+      "answer_entity_count": 10,
+      "context_tokens": 7314,
+      "prompt_tokens": 7345,
+      "reference_fact_coverage_under_4k": 0.8333333333333334,
+      "reference_fact_coverage_under_8k": 0.8333333333333334,
+      "_truncation_status": "no_truncation",
+      "question": "Describe the setting of the story"
+    },
+    {
+      "sample_id": "01dfa95c6ac8c8d981230d87c1306df7b2e9ecf0cd1c7350",
+      "dataset": "squality",
+      "answer_tokens": 319,
+      "answer_entity_count": 19,
+      "context_tokens": 6558,
+      "prompt_tokens": 6603,
+      "reference_fact_coverage_under_4k": 0.631578947368421,
+      "reference_fact_coverage_under_8k": 0.6842105263157895,
+      "_truncation_status": "no_truncation",
+      "question": "Describe the circumstances that led to Kevin's power not being discovered until he was twenty-six years old."
+    },
+    {
+      "sample_id": "02eb7216526f96f8d9950f4dc057a66898240d5d788810c8",
+      "dataset": "squality",
+      "answer_tokens": 361,
+      "answer_entity_count": 20,
+      "context_tokens": 7154,
+      "prompt_tokens": 7182,
+      "reference_fact_coverage_under_4k": 0.6428571428571429,
+      "reference_fact_coverage_under_8k": 0.6785714285714286,
+      "_truncation_status": "no_truncation",
+      "question": "Describe the setting of the story."
+    },
+    {
+      "sample_id": "04755ce605ee8999ff4a416567aa78c11d4e5dd31d7bbbde",
+      "dataset": "squality",
+      "answer_tokens": 507,
+      "answer_entity_count": 31,
+      "context_tokens": 6793,
+      "prompt_tokens": 6830,
+      "reference_fact_coverage_under_4k": 0.8461538461538461,
+      "reference_fact_coverage_under_8k": 0.8461538461538461,
+      "_truncation_status": "no_truncation",
+      "question": "Who is the webfoot and what is his personality like?"
+    },
+    {
+      "sample_id": "06e0ebad96b360e01bebde88e6689e9e2e94744f0bd8d190",
+      "dataset": "squality",
+      "answer_tokens": 225,
+      "answer_entity_count": 12,
+      "context_tokens": 6408,
+      "prompt_tokens": 6443,
+      "reference_fact_coverage_under_4k": 0.8571428571428571,
+      "reference_fact_coverage_under_8k": 0.8571428571428571,
+      "_truncation_status": "no_truncation",
+      "question": "What are Ed and Verana's relationship to each other?"
+    },
+    {
+      "sample_id": "07a6303f59d51baa4d13c90a10d70e0fdd8972e5390b930b",
+      "dataset": "squality",
+      "answer_tokens": 612,
+      "answer_entity_count": 40,
+      "context_tokens": 4807,
+      "prompt_tokens": 4839,
+      "reference_fact_coverage_under_4k": 0.7241379310344828,
+      "reference_fact_coverage_under_8k": 0.7586206896551724,
+      "_truncation_status": "no_truncation",
+      "question": "What is the plot of the story?"
+    },
+    {
+      "sample_id": "08ddd2d9951e0c4bfe5df26aa45d676e37883076a30864c3",
+      "dataset": "squality",
+      "answer_tokens": 567,
+      "answer_entity_count": 51,
+      "context_tokens": 6291,
+      "prompt_tokens": 6324,
+      "reference_fact_coverage_under_4k": 0.9166666666666666,
+      "reference_fact_coverage_under_8k": 0.9583333333333334,
+      "_truncation_status": "no_truncation",
+      "question": "What is the plot of the story?"
+    },
+    {
+      "sample_id": "098100a69c3afdfe4279beb64fbe37bb693767801973c3a3",
+      "dataset": "squality",
+      "answer_tokens": 225,
+      "answer_entity_count": 13,
+      "context_tokens": 7524,
+      "prompt_tokens": 7560,
+      "reference_fact_coverage_under_4k": 0.5833333333333334,
+      "reference_fact_coverage_under_8k": 0.5833333333333334,
+      "_truncation_status": "no_truncation",
+      "question": "Describe the mission that Michael and Mary were sent on"
+    },
+    {
+      "sample_id": "09923437a97223d8925c0a8c19ff0fcba9f046c009d8646a",
+      "dataset": "squality",
+      "answer_tokens": 341,
+      "answer_entity_count": 12,
+      "context_tokens": 10045,
+      "prompt_tokens": 8190,
+      "reference_fact_coverage_under_4k": 0.8333333333333334,
+      "reference_fact_coverage_under_8k": 0.9166666666666666,
+      "_truncation_status": "no_truncation",
+      "question": "What is the setting for this story?"
+    }
+  ]
+}
