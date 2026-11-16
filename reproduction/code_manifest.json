@@ -1,0 +1,417 @@
+{
+  "scope": "Rebuttal comparison and benchmark components; release path adapters, original selection/scoring arithmetic.",
+  "files": [
+    {
+      "file": "reproduction/matrix_policy.py",
+      "source_snapshot": "matrix_policy.py",
+      "source_sha256": "f213298412d939a635e5dac9f17a3f0770c6254751ea14f08609627753c66c4e",
+      "sha256": "f213298412d939a635e5dac9f17a3f0770c6254751ea14f08609627753c66c4e",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/fixed_lambda_audit.py",
+      "source_snapshot": "fixed_lambda_audit.py",
+      "source_sha256": "aefa0d87917a3f6c20bc1bab06df270f67e199310a54f4632c34a46f90fe475f",
+      "sha256": "aefa0d87917a3f6c20bc1bab06df270f67e199310a54f4632c34a46f90fe475f",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/test_criticalkv_statistics.py",
+      "source_snapshot": "test_criticalkv_statistics.py",
+      "source_sha256": "4866d179496fc6df0a0f4a57ef0dd66cd3148cec24258200047d6375bcc06e13",
+      "sha256": "4866d179496fc6df0a0f4a57ef0dd66cd3148cec24258200047d6375bcc06e13",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/matrix_common.py",
+      "source_snapshot": "matrix_common.py",
+      "source_sha256": "4016968c0cc9fb3d73283c2707f812753637516f2727d40fb5bde4a1ed0158a8",
+      "sha256": "487e13e3478b05638204b6d3c73ef46afb2327139f925f189aba24bb3e52772d",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/criticalkv_statistics.py",
+      "source_snapshot": "criticalkv_statistics.py",
+      "source_sha256": "17cbda047ba6a3b445c7ac257cc26ffb728e68cd7c194778d599c618505cdc38",
+      "sha256": "17cbda047ba6a3b445c7ac257cc26ffb728e68cd7c194778d599c618505cdc38",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/run_matrix_arm.py",
+      "source_snapshot": "run_matrix_arm.py",
+      "source_sha256": "5e95cc3441895b860734ba101ed6afacf1783853b4e1e4dcbd9f4815fa589a93",
+      "sha256": "8a23bde7d3f482bb3afa9e7086673bf72edefe793efe08fefc5ad97d8775a474",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/verify_generation_records.py",
+      "source_snapshot": "verify_generation_records.py",
+      "source_sha256": "8bff201670b136ab90c8b62e98eaba043600ed8cc23a60aa2d34160dd98be361",
+      "sha256": "8bff201670b136ab90c8b62e98eaba043600ed8cc23a60aa2d34160dd98be361",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/matthew_metrics.py",
+      "source_snapshot": "matthew_metrics.py",
+      "source_sha256": "65bbf5016016bbfabb3301597dd31732ab8195af03fc05b12d0f9b4821fd9e66",
+      "sha256": "65bbf5016016bbfabb3301597dd31732ab8195af03fc05b12d0f9b4821fd9e66",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/criticalkv_policy.py",
+      "source_snapshot": "criticalkv_policy.py",
+      "source_sha256": "d71d5679f108f1017c243f4c5526e9b6d7e734cca1abd73f8acf174d61a0f50c",
+      "sha256": "d71d5679f108f1017c243f4c5526e9b6d7e734cca1abd73f8acf174d61a0f50c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/fixed_lambda_policy.py",
+      "source_snapshot": "fixed_lambda_policy.py",
+      "source_sha256": "78b0805a1e8e6bde1ff777739a8296df979e9e14f1c688d3bdc2162bc57f9cdb",
+      "sha256": "78b0805a1e8e6bde1ff777739a8296df979e9e14f1c688d3bdc2162bc57f9cdb",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/longbench_common.py",
+      "source_snapshot": "longbench_common.py",
+      "source_sha256": "170c2e946dac6a69ec9e6914962bdb9e6ae672a21083a8ce0e55d4841255faf8",
+      "sha256": "97a143ab97c76d2fbfcf6ef38f97e601f01d7bfb1d4d2c2acebcdf0a6391a80c",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/transfer/longbench_snapkv.py",
+      "source_snapshot": "longbench_snapkv.py",
+      "source_sha256": "112bf87984f23a69140ed50bf2c0abd81de9b4597d18546860f85ed6d2a83cae",
+      "sha256": "112bf87984f23a69140ed50bf2c0abd81de9b4597d18546860f85ed6d2a83cae",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/benchmark_scoring.py",
+      "source_snapshot": "benchmark_scoring.py",
+      "source_sha256": "1f8a4654a0822a279317e2d060c01edc93ca52d2945f530e1b929b618e38d749",
+      "sha256": "1f8a4654a0822a279317e2d060c01edc93ca52d2945f530e1b929b618e38d749",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/longbench_guard_on/test_guard.py",
+      "source_snapshot": "longbench_guard_on/test_guard.py",
+      "source_sha256": "0938cb1897542b170faa7c1622dcf33e8c189e714d26784e1d14e8c7b725109b",
+      "sha256": "0938cb1897542b170faa7c1622dcf33e8c189e714d26784e1d14e8c7b725109b",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/longbench_guard_on/__init__.py",
+      "source_snapshot": "longbench_guard_on/__init__.py",
+      "source_sha256": "870b9d958a270e8f70d6daaa47de0a3819293ea65c25cf4c9d4b9a335c7d9403",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/transfer/longbench_guard_on/core.py",
+      "source_snapshot": "longbench_guard_on/core.py",
+      "source_sha256": "037367fcd9118f50b5b44942a810ce7ffbb0203926cae57709c099722cb24955",
+      "sha256": "dd1b5d58edab86aafc15b266af912b517dbfd6e5ec1b860df3b9038c1bfca36f",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/transfer/ruler13/metrics.py",
+      "source_snapshot": "ruler13/metrics.py",
+      "source_sha256": "364ed373db49d2591971b4b0590020e440635421199d02bc1e108d6199b8ee36",
+      "sha256": "364ed373db49d2591971b4b0590020e440635421199d02bc1e108d6199b8ee36",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/ruler13/test_guard_protocol.py",
+      "source_snapshot": "ruler13/test_guard_protocol.py",
+      "source_sha256": "20edb95faaaaff319df0c016d60e8db16ea1226507179a1fd79b663a7dfcbcfa",
+      "sha256": "20edb95faaaaff319df0c016d60e8db16ea1226507179a1fd79b663a7dfcbcfa",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/ruler13/__init__.py",
+      "source_snapshot": "ruler13/__init__.py",
+      "source_sha256": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/ruler13/protocol.py",
+      "source_snapshot": "ruler13/protocol.py",
+      "source_sha256": "f5cb6597869c9d57cd04f5583b917706129a1e71707cc1199bf9f4cde4fabd19",
+      "sha256": "f5cb6597869c9d57cd04f5583b917706129a1e71707cc1199bf9f4cde4fabd19",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/assets/decode_guard_tau_length_config.json",
+      "source_snapshot": "assets/decode_guard_tau_length_config.json",
+      "source_sha256": null,
+      "sha256": "9b92ac28504c8e48c999e7863135947c12d807c98b6241c814e17ea1a3f2b392",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/metrics.py",
+      "source_snapshot": "third_party/longbench/metrics.py",
+      "source_sha256": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323",
+      "sha256": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/dataset2prompt.json",
+      "source_snapshot": "third_party/longbench/dataset2prompt.json",
+      "source_sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+      "sha256": "56d22ad4f382169c2b8a11ff4c982a4a1bea096c8152b0f0b85b64686b157c30",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/eval.py",
+      "source_snapshot": "third_party/longbench/eval.py",
+      "source_sha256": "1a3acfc25d9b053e9bb75c479f7e385d0cb9989f0f7115346b7d632655967721",
+      "sha256": "1a3acfc25d9b053e9bb75c479f7e385d0cb9989f0f7115346b7d632655967721",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/config_source.json",
+      "source_snapshot": "third_party/longbench/config_source.json",
+      "source_sha256": "23e4c4376298b3b9985a9772fb926de303c33843d7476ca1cf43d3cc7d918e4b",
+      "sha256": "23e4c4376298b3b9985a9772fb926de303c33843d7476ca1cf43d3cc7d918e4b",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/LICENSE",
+      "source_snapshot": "third_party/longbench/LICENSE",
+      "source_sha256": "bf7f05f274d65931bdf14f060b6855f1c359b8424eb74fd3091d25de89d700c3",
+      "sha256": "bf7f05f274d65931bdf14f060b6855f1c359b8424eb74fd3091d25de89d700c3",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/dataset2maxlen.json",
+      "source_snapshot": "third_party/longbench/dataset2maxlen.json",
+      "source_sha256": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022",
+      "sha256": "72966b3c0933e214591637fb085798c5e687ebff4ddaab5d99bbc31120532022",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/longbench/source.json",
+      "source_snapshot": "third_party/longbench/source.json",
+      "source_sha256": "fa536251e930da48963d496110b3cb57b19d30b1b5ee08b387b8fceeab76e5d8",
+      "sha256": "fa536251e930da48963d496110b3cb57b19d30b1b5ee08b387b8fceeab76e5d8",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/pyproject.toml",
+      "source_snapshot": "third_party/kvpress_official/pyproject.toml",
+      "source_sha256": "01f7a4ad2116d02a2d080f9a3cf8fd808f8cd21b4bc71eb12f64b880bc7d297c",
+      "sha256": "01f7a4ad2116d02a2d080f9a3cf8fd808f8cd21b4bc71eb12f64b880bc7d297c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/LICENSE",
+      "source_snapshot": "third_party/kvpress_official/LICENSE",
+      "source_sha256": "312429cd7b3ef25c52b86a7c1eb7def37a4e1166b0a894328953e8fa3fece4f0",
+      "sha256": "312429cd7b3ef25c52b86a7c1eb7def37a4e1166b0a894328953e8fa3fece4f0",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/source.json",
+      "source_snapshot": "third_party/kvpress_official/source.json",
+      "source_sha256": "b6a8c79fcd9e8282e18d0114af88c4c35b746e47af847c292ffea0d5a107da7e",
+      "sha256": "b6a8c79fcd9e8282e18d0114af88c4c35b746e47af847c292ffea0d5a107da7e",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/ruler_official/LICENSE",
+      "source_snapshot": "third_party/ruler_official/LICENSE",
+      "source_sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "sha256": "43070e2d4e532684de521b885f385d0841030efa2b1a20bafb76133a5e1379c1",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/ruler_official/source.json",
+      "source_snapshot": "third_party/ruler_official/source.json",
+      "source_sha256": "2b986d87622a8d66dfc480f99e8fcb08fdbd71f3ceddfb1381ec6e4708d3ef86",
+      "sha256": "db0f603f0dd3e5c8fcf8f36b78dec91f0dde396e97b3c0906365a44e0fe41cc1",
+      "adapted": true
+    },
+    {
+      "file": "reproduction/transfer/third_party/ruler_official/scripts/eval/evaluate.py",
+      "source_snapshot": "third_party/ruler_official/scripts/eval/evaluate.py",
+      "source_sha256": "b9a5fcbded7209663d97670496c74dbcd6358ddbe3d9887a0c5f0c4f974bfe1c",
+      "sha256": "b9a5fcbded7209663d97670496c74dbcd6358ddbe3d9887a0c5f0c4f974bfe1c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/ruler_official/scripts/eval/synthetic/constants.py",
+      "source_snapshot": "third_party/ruler_official/scripts/eval/synthetic/constants.py",
+      "source_sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+      "sha256": "6740467c17b8dc06b6b30f4f97e54ce8de81db0dd879f1538d0b6b5727f4bd5f",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/attention_patch.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/attention_patch.py",
+      "source_sha256": "1740093ea5bd23f815f664eeb0f78d23d76f037705c467400408137efec96b65",
+      "sha256": "1740093ea5bd23f815f664eeb0f78d23d76f037705c467400408137efec96b65",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/pipeline.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/pipeline.py",
+      "source_sha256": "c3bc7c5dbafc767377c72d6cc9ce045f78e0ffca77eadc68ababa565a759d85d",
+      "sha256": "c3bc7c5dbafc767377c72d6cc9ce045f78e0ffca77eadc68ababa565a759d85d",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/__init__.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/__init__.py",
+      "source_sha256": "1ae7d28b1543c0650453a5b7cebda807f5c6fb6d8580b1ce330c5d69c1f3439c",
+      "sha256": "1ae7d28b1543c0650453a5b7cebda807f5c6fb6d8580b1ce330c5d69c1f3439c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/scorer_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/scorer_press.py",
+      "source_sha256": "ccd3a37452a50c77b9f60ec7692d4a7af336cba45138ac0df91c98d114b48252",
+      "sha256": "ccd3a37452a50c77b9f60ec7692d4a7af336cba45138ac0df91c98d114b48252",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/adakv_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/adakv_press.py",
+      "source_sha256": "b2ea39f3fc217a6ffffcbc8e6806d035dcf91d33c33a2d7393151e7c4fd818fd",
+      "sha256": "b2ea39f3fc217a6ffffcbc8e6806d035dcf91d33c33a2d7393151e7c4fd818fd",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/random_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/random_press.py",
+      "source_sha256": "974795eea3a720b64af960817987ee255c56b6e4292057b27a271eb42ce7b94d",
+      "sha256": "974795eea3a720b64af960817987ee255c56b6e4292057b27a271eb42ce7b94d",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/chunk_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/chunk_press.py",
+      "source_sha256": "3b90fbf54a9452ea2cd5adb5e09428d09c56e6e291e9f25fb2a89ebcb41e49cc",
+      "sha256": "3b90fbf54a9452ea2cd5adb5e09428d09c56e6e291e9f25fb2a89ebcb41e49cc",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/key_rerotation_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/key_rerotation_press.py",
+      "source_sha256": "4b877f2ade2dd6ba0beac0984863f87b9766226ca2ee35676b06fcbb9eb07c4b",
+      "sha256": "4b877f2ade2dd6ba0beac0984863f87b9766226ca2ee35676b06fcbb9eb07c4b",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/think_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/think_press.py",
+      "source_sha256": "0311267d9336f8bcc901dd5bdc00826fe9578aacd36b1aa0a843a43a226738d7",
+      "sha256": "0311267d9336f8bcc901dd5bdc00826fe9578aacd36b1aa0a843a43a226738d7",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/streaming_llm_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/streaming_llm_press.py",
+      "source_sha256": "f5570352b7cc19553c4360dac93768b52fd5e0017cde86ec8141571c5a9b4d4c",
+      "sha256": "f5570352b7cc19553c4360dac93768b52fd5e0017cde86ec8141571c5a9b4d4c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/expected_attention_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/expected_attention_press.py",
+      "source_sha256": "31c35cf81dec2d46da3bd56f449af7a0e7f3a24d68d1f41d6d6b0c2f2b20d73b",
+      "sha256": "31c35cf81dec2d46da3bd56f449af7a0e7f3a24d68d1f41d6d6b0c2f2b20d73b",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/base_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/base_press.py",
+      "source_sha256": "3ab39407585a8a16a1e72f78c4220fc260e6c58392b45e988dee676b520e0a62",
+      "sha256": "3ab39407585a8a16a1e72f78c4220fc260e6c58392b45e988dee676b520e0a62",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/__init__.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/__init__.py",
+      "source_sha256": "b5a3d39e77ea77f873a91db9e2ab5cad027697357e9d23c4c253c798acdf803c",
+      "sha256": "b5a3d39e77ea77f873a91db9e2ab5cad027697357e9d23c4c253c798acdf803c",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/simlayerkv_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/simlayerkv_press.py",
+      "source_sha256": "d4c5afbfc04e9a911163e1440075bdebeb5064c2de9567ba20ceba4797599583",
+      "sha256": "d4c5afbfc04e9a911163e1440075bdebeb5064c2de9567ba20ceba4797599583",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/per_layer_compression_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/per_layer_compression_press.py",
+      "source_sha256": "f72af1e54910533e59d9ac1de093801517c8df3454cd7e644c587099678753fb",
+      "sha256": "f72af1e54910533e59d9ac1de093801517c8df3454cd7e644c587099678753fb",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/knorm_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/knorm_press.py",
+      "source_sha256": "84cd98cc51d59a71074aa1df705819eee09228f6ede392249fbb83370caa31c4",
+      "sha256": "84cd98cc51d59a71074aa1df705819eee09228f6ede392249fbb83370caa31c4",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/tova_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/tova_press.py",
+      "source_sha256": "1dd44bcfb0de7f9eb91e68cc59ca40f9098375631f09226e7b6e0ca7f79af175",
+      "sha256": "1dd44bcfb0de7f9eb91e68cc59ca40f9098375631f09226e7b6e0ca7f79af175",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/composed_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/composed_press.py",
+      "source_sha256": "29b8865fb13eaf13417e6b859fa062ff3ce562f2390bdb50ae6ad8d3401fc542",
+      "sha256": "29b8865fb13eaf13417e6b859fa062ff3ce562f2390bdb50ae6ad8d3401fc542",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/observed_attention_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/observed_attention_press.py",
+      "source_sha256": "a561b0eebd93a7c2b6cc1e67e37e84edd53ee07887931ac826a1a23d1b2ca69b",
+      "sha256": "a561b0eebd93a7c2b6cc1e67e37e84edd53ee07887931ac826a1a23d1b2ca69b",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/criticalkv_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/criticalkv_press.py",
+      "source_sha256": "117e58237997c7bd3137309929fd3e40c140bc13e99eeb1aa8b4bb5132fe34e8",
+      "sha256": "117e58237997c7bd3137309929fd3e40c140bc13e99eeb1aa8b4bb5132fe34e8",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/transfer/third_party/kvpress_official/kvpress/presses/snapkv_press.py",
+      "source_snapshot": "third_party/kvpress_official/kvpress/presses/snapkv_press.py",
+      "source_sha256": "bdb2f91fc378a61f361f86064e1f9bd67d8dfea0d0218f3ada534d858a12224f",
+      "sha256": "bdb2f91fc378a61f361f86064e1f9bd67d8dfea0d0218f3ada534d858a12224f",
+      "adapted": false
+    },
+    {
+      "file": "reproduction/audit_criticalkv_statistics.py",
+      "source_snapshot": "audit_criticalkv_statistics.py",
+      "source_sha256": "96a8757c83b43f3afd7ca80f6b73776d0659ab0d5dd5da87c2a725f76ddfbf55",
+      "sha256": "96a8757c83b43f3afd7ca80f6b73776d0659ab0d5dd5da87c2a725f76ddfbf55",
+      "adapted": false
+    }
+  ],
+  "validation": {
+    "python_compile": true,
+    "module_imports": true,
+    "cpu_tests": "........                                                                 [100%]\n8 passed in 0.23s",
+    "official_longbench_and_ruler_scoring_smoke": "Imports and official LongBench/RULER scoring smoke checks passed"
+  },
+  "configuration": "RANKKV_RELEASE_ROOT, RANKKV_EXTRA_DEPS and model environment variables are documented in reproduction/README.md.",
+  "not_included": [
+    "model weights",
+    "raw benchmark datasets",
+    "server or GPU schedulers",
+    "complete portable input-generation and launch workflow for all new transfer configurations"
+  ]
+}

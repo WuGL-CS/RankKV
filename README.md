@@ -8,7 +8,7 @@ This curated repository contains the RankKV implementation and evidence accompan
 
 - [Revised paper](paper/RankKV.pdf) and [standalone LaTeX source](paper/RankKV_source.tar.gz).
 - [Frozen evidence and experiment definitions](rebuttal_update/README.md): strategy comparisons, recovery/preservation, coverage, sample-count sensitivity, LongBench and final RULER results.
-- [Additional control selectors](reproduction/README.md): fixed μ and the dynamic CriticalKV adaptation.
+- [Rebuttal experiment code](reproduction/README.md): fixed μ/CriticalKV controls, paired statistics, native SnapKV and LongBench/RULER scoring components.
 
 The original algorithm files remain unchanged. The evidence update includes all displayed method outcomes and a source/hash manifest.
 

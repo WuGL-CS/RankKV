@@ -1,0 +1,17 @@
+[
+  {
+    "file": "metrics.py",
+    "url": "https://raw.githubusercontent.com/THUDM/LongBench/main/LongBench/metrics.py",
+    "sha256": "e22e2a2662e0f7e683137fa3541f64edb6a801e9138d16d2f3459a6ab9941323"
+  },
+  {
+    "file": "eval.py",
+    "url": "https://raw.githubusercontent.com/THUDM/LongBench/main/LongBench/eval.py",
+    "sha256": "1a3acfc25d9b053e9bb75c479f7e385d0cb9989f0f7115346b7d632655967721"
+  },
+  {
+    "file": "LICENSE",
+    "url": "https://raw.githubusercontent.com/THUDM/LongBench/main/LongBench/LICENSE",
+    "sha256": "bf7f05f274d65931bdf14f060b6855f1c359b8424eb74fd3091d25de89d700c3"
+  }
+]

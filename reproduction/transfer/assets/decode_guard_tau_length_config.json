@@ -1,0 +1,7 @@
+{
+  "tau_mode": "length",
+  "tau_0": 0.3,
+  "l_ref": 128,
+  "beta": 0.15,
+  "tau_max": 0.65
+}

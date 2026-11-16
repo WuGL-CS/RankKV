@@ -1,0 +1,31 @@
+{
+  "commit": "88f5b1fb245d356c4a37cc734dd47dcd817779f1",
+  "url": "https://codeload.github.com/FFY0/AdaKV-in-NVIDIA-kvpress/tar.gz/88f5b1fb245d356c4a37cc734dd47dcd817779f1",
+  "archive_sha256": "1faf3ddd68db03df608e746a6e24f84b5ebeedd77e7b5fbfe1a3b522b68d592a",
+  "files": {
+    "LICENSE": "312429cd7b3ef25c52b86a7c1eb7def37a4e1166b0a894328953e8fa3fece4f0",
+    "evaluation/README.md": "8b77106dd461d5967c947125096e66d4084412a859b4e4a439529143aeee9df4",
+    "kvpress/__init__.py": "1ae7d28b1543c0650453a5b7cebda807f5c6fb6d8580b1ce330c5d69c1f3439c",
+    "kvpress/attention_patch.py": "1740093ea5bd23f815f664eeb0f78d23d76f037705c467400408137efec96b65",
+    "kvpress/pipeline.py": "c3bc7c5dbafc767377c72d6cc9ce045f78e0ffca77eadc68ababa565a759d85d",
+    "kvpress/presses/__init__.py": "b5a3d39e77ea77f873a91db9e2ab5cad027697357e9d23c4c253c798acdf803c",
+    "kvpress/presses/adakv_press.py": "b2ea39f3fc217a6ffffcbc8e6806d035dcf91d33c33a2d7393151e7c4fd818fd",
+    "kvpress/presses/base_press.py": "3ab39407585a8a16a1e72f78c4220fc260e6c58392b45e988dee676b520e0a62",
+    "kvpress/presses/chunk_press.py": "3b90fbf54a9452ea2cd5adb5e09428d09c56e6e291e9f25fb2a89ebcb41e49cc",
+    "kvpress/presses/composed_press.py": "29b8865fb13eaf13417e6b859fa062ff3ce562f2390bdb50ae6ad8d3401fc542",
+    "kvpress/presses/criticalkv_press.py": "117e58237997c7bd3137309929fd3e40c140bc13e99eeb1aa8b4bb5132fe34e8",
+    "kvpress/presses/expected_attention_press.py": "31c35cf81dec2d46da3bd56f449af7a0e7f3a24d68d1f41d6d6b0c2f2b20d73b",
+    "kvpress/presses/key_rerotation_press.py": "4b877f2ade2dd6ba0beac0984863f87b9766226ca2ee35676b06fcbb9eb07c4b",
+    "kvpress/presses/knorm_press.py": "84cd98cc51d59a71074aa1df705819eee09228f6ede392249fbb83370caa31c4",
+    "kvpress/presses/observed_attention_press.py": "a561b0eebd93a7c2b6cc1e67e37e84edd53ee07887931ac826a1a23d1b2ca69b",
+    "kvpress/presses/per_layer_compression_press.py": "f72af1e54910533e59d9ac1de093801517c8df3454cd7e644c587099678753fb",
+    "kvpress/presses/random_press.py": "974795eea3a720b64af960817987ee255c56b6e4292057b27a271eb42ce7b94d",
+    "kvpress/presses/scorer_press.py": "ccd3a37452a50c77b9f60ec7692d4a7af336cba45138ac0df91c98d114b48252",
+    "kvpress/presses/simlayerkv_press.py": "d4c5afbfc04e9a911163e1440075bdebeb5064c2de9567ba20ceba4797599583",
+    "kvpress/presses/snapkv_press.py": "bdb2f91fc378a61f361f86064e1f9bd67d8dfea0d0218f3ada534d858a12224f",
+    "kvpress/presses/streaming_llm_press.py": "f5570352b7cc19553c4360dac93768b52fd5e0017cde86ec8141571c5a9b4d4c",
+    "kvpress/presses/think_press.py": "0311267d9336f8bcc901dd5bdc00826fe9578aacd36b1aa0a843a43a226738d7",
+    "kvpress/presses/tova_press.py": "1dd44bcfb0de7f9eb91e68cc59ca40f9098375631f09226e7b6e0ca7f79af175",
+    "pyproject.toml": "01f7a4ad2116d02a2d080f9a3cf8fd808f8cd21b4bc71eb12f64b880bc7d297c"
+  }
+}

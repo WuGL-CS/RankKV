@@ -2,7 +2,7 @@
 
 This update supplies frozen aggregate data for the revised RankKV manuscript. It complements the original code release and original effectiveness experiments with intervention controls, external-method comparisons, sample-count sensitivity, and LongBench/RULER transfer evidence. No new model inference or score recomputation was performed for this export.
 
-The [additional control selectors](reproduction/README.md) provide the frozen fixed-weight and dynamic CriticalKV strategy modules, with a CPU smoke check and explicit integration scope.
+The [additional reproduction components](../reproduction/README.md) provide fixed-weight and dynamic CriticalKV strategies, the summarization comparison runner and statistics, native SnapKV generation, official LongBench/RULER scoring, and restart resolution. CPU checks and the supported integration scope are documented there.
 
 ## Manuscript
 
