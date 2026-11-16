@@ -1,0 +1,22 @@
+{
+  "README.md": "d3804ba7246759dfcd67307ba3469fb511e8c4b483493b20c0471e855338e2ff",
+  "paper/RankKV_source.tar.gz": "f88e71796a6253199f38ae5153410f6ca1357cb16a6ec35df2714e0444a11af4",
+  "paper/RankKV.pdf": "aad397a9549ead209f44595d7fd2b4fcc6e286bd3f2a7b996e0fd42d13935493",
+  "reproduction/criticalkv_policy.py": "d71d5679f108f1017c243f4c5526e9b6d7e734cca1abd73f8acf174d61a0f50c",
+  "reproduction/README.md": "19b74b72b2fc0dfdf41e8d19412a3dee0bd6376489f250843d0a587bf6c7e7cc",
+  "reproduction/fixed_lambda_policy.py": "78b0805a1e8e6bde1ff777739a8296df979e9e14f1c688d3bdc2162bc57f9cdb",
+  "rebuttal_update/source_manifest.json": "13b960770c4966242d9c89835b4dd5e4a916f07e8da3bb766dd38098f35aec66",
+  "rebuttal_update/README.md": "837858f88647881dbf5f466e50dc6bf0e792768c59eccdc19725a4ba91320710",
+  "rebuttal_update/evidence/external_methods_recovery_cost.csv": "660c2fde2de5f6e26ba4be6c3e0b17cceca1d3bafb00caea0bbd4df672025a71",
+  "rebuttal_update/evidence/coverage_rankkv_minus_fixed.csv": "de4056ea4d27084a938fd61bcc7c714241999f861627dbeb0e0fcb620709ba71",
+  "rebuttal_update/evidence/fixed_rankkv_coverage_points.csv": "31757f516c30f69b72dadf64e148414028fff2da1b610ab83ec8a3f24e05bd62",
+  "rebuttal_update/evidence/scoring_family_recovery_cost.csv": "d6d39011e91416c3ce4d35396d990e91e4b7ebb1f425a9ee6d0bcfa7b6b23dcf",
+  "rebuttal_update/evidence/nested_fri_wins.csv": "bf3592e901f40186c01bb17c6d68ec074e3d052a0b0cb90c7022234a3e4dc2b0",
+  "rebuttal_update/evidence/external_methods_master.csv": "254286c4b60c8debf2dd411d433c3a5ae4321333289f791628ac0a47ab04600a",
+  "rebuttal_update/evidence/longbench_overall.csv": "de5ea74def4128081deed00e2fcb5c19a6b5efe05ce7522ab7bf7247e992a88e",
+  "rebuttal_update/evidence/logic2_strategy_master_rows.csv": "72bc44ea7f7a363a6124d59f200ee154e858700f717915008cc73384f6d673d6",
+  "rebuttal_update/evidence/longbench_group_means.csv": "a1797e509b812d0083b35909df06f4d2a7d2356327e1349ed2ee99e57218c2fb",
+  "rebuttal_update/evidence/ruler_N100/tasks.csv": "8dac079a618710d87f52dd05340dbf4b52a6eeee10f63c30830977a376d0f702",
+  "rebuttal_update/evidence/ruler_N100/summary.csv": "009cbe95253fed728d7fdba203fab8190e8088d8ab8a1e4bfc71d809a2c872f4",
+  "rebuttal_update/evidence/ruler_N100/recovery_means.csv": "f00a481dd52490358f360119696a18ff8aa1872cdf1bcaad7fca0a2408895589"
+}
