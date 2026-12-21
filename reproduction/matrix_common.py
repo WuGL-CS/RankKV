@@ -1,20 +1,15 @@
-"""Immutable experiment identities and shared protocol for the 12-scene package."""
+"""Model, host and sampling configuration for the summarization comparison."""
 from pathlib import Path
-from datetime import datetime
-from zoneinfo import ZoneInfo
 import hashlib
 import json
 import os
-import sys
 
 ROOT = Path(os.environ.get("RANKKV_RELEASE_ROOT", Path(__file__).resolve().parents[1])).resolve()
 CODE = Path(__file__).resolve().parent
-PYTHON = sys.executable
-TZ = ZoneInfo('Asia/Shanghai')
 TASKS = ('qmsum', 'gov_report', 'arxiv')
 HOSTS = ('h2o', 'snap', 'pyramid', 'ada')
 ARMS = ('full', 'host', 'g4', 'fixed_lambda', 'value', 'criticalkv')
-COUNTS = {100: (24, 38, 38), 150: (36, 57, 57)}
+COUNTS = {150: (36, 57, 57), 200: (48, 76, 76), 250: (60, 95, 95), 300: (70, 115, 115)}
 LAMBDAS = dict(zip(TASKS, (.1, .1, .3)))
 MODELS = {
     'llama8b': dict(path=os.environ.get('RANKKV_LLAMA_MODEL', 'meta-llama/Llama-3.1-8B-Instruct'), dtype='float16', chunk=1024, gpus=1),
@@ -38,27 +33,9 @@ def sha(path):
     return h.hexdigest()
 
 
-def now():
-    return datetime.now(TZ).isoformat()
-
-
 def save(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix(path.suffix + '.tmp')
     tmp.write_text(json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + '\n')
     tmp.replace(path)
-
-
-def new(path, value):
-    with Path(path).open('x') as f:
-        json.dump(value, f, ensure_ascii=False, indent=2, allow_nan=False)
-        f.write('\n')
-
-
-def sample_key(model, host, dataset, arm, sid):
-    return (model, '*' if arm == 'full' else host, dataset, arm, sid)
-
-
-def gpu_limit(manifest, timestamp):
-    return manifest['night_max_gpus'] if timestamp < manifest['reduce_at_unix'] else manifest['day_max_gpus']

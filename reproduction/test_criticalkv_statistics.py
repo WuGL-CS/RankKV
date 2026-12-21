@@ -2,7 +2,7 @@
 import unittest
 from criticalkv_statistics import summarize
 from audit_criticalkv_statistics import audit_numerics
-from fixed_lambda_audit import TASKS
+from matrix_common import TASKS
 
 
 class StatisticsTests(unittest.TestCase):

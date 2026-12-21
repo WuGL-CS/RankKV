@@ -1,6 +1,6 @@
 """SnapKV true-dynamic policy (KVCache-Factory SnapKVCluster-faithful scoring).
 
-Fair protocol (expansion_protocol_card_v2.md §3.3):
+Evaluation protocol:
 - Same base capacity C, sink, local as H2O/RankKV arms.
 - Distinctive op: avg/max pool (kernel=5) on middle-region attention scores
   before top-k — mirrors official SnapKVCluster pooling on observation scores.

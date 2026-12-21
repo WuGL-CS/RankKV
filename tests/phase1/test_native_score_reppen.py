@@ -1,4 +1,3 @@
-import csv
 import sys
 from pathlib import Path
 
@@ -13,20 +12,6 @@ from eval.ab_metrics import (  # noqa: E402
     compute_repetition_stats,
 )
 
-SAMPLE_ID = "6e0eaedbec902c0ef5fcb6f6c8408969a7d353db9d9c2ce3"
-RUN_CSV = (
-    ROOT
-    / "experiments/phase1_bgap/qmsum/runs/random_qmsum_n20_local256_hook_c1024/passes"
-    / "headroom_all_strategies.csv"
-)
-
-
-def _row_for(sample_id: str, strategy: str) -> dict:
-    assert RUN_CSV.is_file(), f"missing fixture {RUN_CSV}"
-    for row in csv.DictReader(RUN_CSV.open(encoding="utf-8")):
-        if row.get("sample_id") == sample_id and row.get("strategy") == strategy:
-            return row
-    raise KeyError(f"{sample_id} / {strategy}")
 
 
 def test_coherent_text_penalty_near_one():
@@ -52,13 +37,12 @@ def test_repetitive_text_penalized():
     assert bundle["degenerate_flag"] is True
 
 
-def test_sample_6e0ea_random_penalized_below_full():
-    full_row = _row_for(SAMPLE_ID, "full_kv")
-    rand_row = _row_for(SAMPLE_ID, "random_dynamic_per_layer")
-    full_b = compute_native_score_bundle("qmsum", full_row["prediction"], full_row["reference"])
-    rand_b = compute_native_score_bundle("qmsum", rand_row["prediction"], rand_row["reference"])
-    assert rand_b["rep4"] > full_b["rep4"]
-    assert rand_b["native_penalized"] < full_b["native_penalized"]
+def test_penalty_orders_faithful_and_repetitive_predictions():
+    reference = "The committee agreed to meet again in June."
+    full = compute_native_score_bundle("qmsum", reference, reference)
+    repeated = compute_native_score_bundle("qmsum", (reference + " ") * 5, reference)
+    assert repeated["rep4"] > full["rep4"]
+    assert repeated["native_penalized"] < full["native_penalized"]
 
 
 def test_apply_degeneration_penalty_clip():

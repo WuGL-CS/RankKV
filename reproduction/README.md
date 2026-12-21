@@ -1,72 +1,69 @@
-# Additional controls and benchmark components
+# Reproducing RankKV comparisons
 
-These frozen modules implement the new scoring controls and the benchmark components used in the rebuttal experiments. They are an incremental addition to the existing anonymous RankKV code release. Release adaptations change import/configuration locations and remove private infrastructure paths; scoring and selection arithmetic are retained.
+[Check published results](#check-published-results) · [Run one comparison](#run-one-comparison) · [Benchmark components](#benchmark-components) · [Data guide](../results/README.md)
 
-- `fixed_lambda_policy.py`: `fixed_selection(...)` applies a fixed μ to independently max-scaled attention and value scores. The sink and recent-window positions remain protected. Historical Python names use `lambda`; the manuscript uses μ.
-- `criticalkv_policy.py`: `critical_selection(...)` implements the dynamic, layer-shared CriticalKV adaptation used by the summarization comparison. `projected_norm(...)` constructs its projected-value signal. This module is distinct from the author's native CriticalKV press used in the SnapKV transfer experiments.
+## Check published results
 
-The two selector files above are copied unchanged from the frozen experiment code. The original RankKV selector remains in the existing release.
-
-## Placement and dependencies
-
-Merge this directory as `reproduction/` at the existing anonymous release root, alongside `rankkv/`, `eval/`, `baselines/`, `model/`, and `scripts/`. Install the existing release's requirements and editable package. NumPy is sufficient for the standalone selection functions; PyTorch is also required for `projected_norm` and the dynamic integration.
-
-From the merged release root, this smoke check can be run without a model or GPU:
+Run from the repository root. The first command uses the Python 3.10+ standard library. The second checks the three QMSum IDs in the example and prints the underlying generation arguments. Both run offline without a model or GPU.
 
 ```bash
-PYTHONPATH="$PWD:$PWD/reproduction" python - <<'PY'
-import numpy as np
-from fixed_lambda_policy import fixed_selection
-from criticalkv_policy import critical_selection
+python3 reproduction/verify_results.py
+python3 reproduction/run_matrix_arm.py --job reproduction/qmsum_example.json --gpu 0 --check-only
+```
 
-attention = np.arange(1, 25, dtype=float)
-value = np.arange(24, 0, -1, dtype=float)
-fixed, fixed_stats = fixed_selection(attention, value, 10, 2, 3, 0.1)
-critical, critical_stats = critical_selection(attention, value, 10, 2, 3, 0.5)
-for mask in (fixed, critical):
-    assert mask.sum() == 10
-    assert mask[:2].all() and mask[-3:].all()
-assert fixed_stats['floor_enforced'] is False
-assert critical_stats['solver_calls'] == 0
-print('Selector smoke check passed')
+The [verifier](verify_results.py) checks the released CSVs, then reconstructs FRI with and without the repetition penalty, Rep4 win counts, coverage contrasts and transfer scores. The [results guide](../results/README.md) explains the sample sets and metric definitions.
+
+To run the CPU tests for paired statistics, selection controls and repetition restart, install NumPy and pytest and run
+
+```bash
+python3 -m pytest -q reproduction/
+```
+
+## Run one comparison
+
+Follow the [model and data setup](../docs/quickstart.md#prepare-model-evaluation) first. The [example job](qmsum_example.json) uses Llama-3.1-8B-Instruct, three QMSum prompts, H2O and a 50% KV budget. Set `model_path` in a local copy to use a downloaded checkpoint. `RANKKV_LONGBENCH_DIR` can point to a directory containing the extracted LongBench JSONL files.
+
+```bash
+python3 reproduction/run_matrix_arm.py --job reproduction/qmsum_example.json --gpu 0
+```
+
+This command loads a model and writes predictions, metrics, resolved settings and run metadata to `outputs/qmsum-g4-check/`. Use a new output directory for each method and task. Each job runs in its own process because controls install a selector in the dynamic runner.
+
+| Job field | Values and meaning |
+| --- | --- |
+| `arm` | `full` uses Full KV. `host` uses the matched Base. `g4` runs the main RankKV selector with the four [coverage floors](../assets/bins/keep_gini_quartile_bins_v2.json) and the length-scaled generation restart. |
+| `arm` = `fixed_lambda` | Add `"lambda": 0.1` for QMSum or GovReport and `"lambda": 0.3` for arXiv. The [fixed selector](fixed_lambda_policy.py) separately max-scales attention and value and applies a constant weight. |
+| `arm` = `value` | Rank eligible tokens by value, breaking ties by attention and position. This optional selector differs from the shared pure-value reference reported for each model. |
+| `arm` = `criticalkv` | Add `"first_stage_ratio": 0.5` and `"epsilon": 0.0001`. The [dynamic adaptation](criticalkv_policy.py) uses projected values and layer-shared selection. |
+| `host` | `h2o`, `snap`, `pyramid` or `ada`. See the [host selectors](matrix_policy.py) and [model settings](matrix_common.py). |
+| `dataset`, `ids_file`, `n` | Supply one task, a file with one distinct sample ID per line, and the exact count. Match the IDs across methods. |
+| `source_sha256` | Map local file paths to SHA-256 digests. The example pins the ID list. Update the corresponding digest whenever selecting a different file. |
+
+Use the three-prompt example for an integration check. For the [paired 300-prompt comparison](../assets/paired/README.md), the three tasks contribute 70, 115 and 115 prompts respectively. The [paired job generator](../docs/paired.md) sets the input limits to 16,384 for QMSum and arXiv and 15,360 for GovReport. The generation limits are 256 for QMSum, 1,024 for GovReport and 512 for arXiv. Use one resolved checkpoint, dtype and prefill chunk size per model. The controls run without a generation restart. The `g4` job delegates to [the main runner](../scripts/run_headroom.py) with `--adaptive-guard-version 2 --decode-guard-tau-mode length`.
+
+[Metric functions](matthew_metrics.py) implement Full-relative recovery and Base-defined damage groups. [Paired statistics](criticalkv_statistics.py) resample source documents and keep questions from one document together. The [statistics test](test_criticalkv_statistics.py) shows the expected per-prompt input structure. Repeating confidence intervals requires the individual scored outputs.
+
+## Benchmark components
+
+| Task | Entry points |
+| --- | --- |
+| Format and score LongBench v1 inputs | [`longbench_common.score`](transfer/longbench_common.py) calls the official task metric with the original reference semantics. |
+| Compress the context before the question | [`context_question_input`, `make_press`, `context_only_generate`](transfer/longbench_snapkv.py) provide the native SnapKV path, with per-head selection and a 64-token observation window. Pass the retained fraction, 0.4 or 0.2, to `make_press`. |
+| Apply the generation restart | [`DecodeGuard` and `replay`](transfer/longbench_guard_on/core.py) check Rep4 at midpoint and completion. [`resolve_rankkv`](transfer/ruler13/protocol.py) uses the matching bare-host result when a complete trace triggers the guard. |
+| Score all 13 RULER tasks | [`contribution` and `aggregate`](transfer/ruler13/metrics.py) retain exact per-input fractions and check the upstream task score. |
+
+For LongBench scoring, run `python -m pip install jieba fuzzywuzzy rouge` in the [evaluation environment](../requirements.txt). The [third-party directory](transfer/third_party/) includes source records and licenses for LongBench, RULER and the kvpress implementation used for native SnapKV and CriticalKV. Obtain model weights and benchmark inputs under the respective upstream terms.
+
+To check RULER scoring with synthetic answers, run
+
+```bash
+PYTHONPATH="$PWD/reproduction/transfer" python3 - <<'PY'
+from ruler13.metrics import contribution
+
+# Either QA answer is sufficient. Retrieval requires each target.
+assert contribution("qa_1", "blue", ["blue", "azure"])["score"] == 1.0
+assert contribution("niah_multivalue", "red", ["red", "blue"])["score"] == 0.5
 PY
 ```
 
-Each module also exposes `install(...)` for integration with the existing `eval.dynamic_policies` / `eval.real_dynamic` runner. These functions replace module state and must be invoked in a fresh process for one control at a time. `callback` receives selection diagnostics. The CriticalKV integration targets the existing H2O-style `rankkv_dynamic_per_layer` interface; it must not be silently reused as the native SnapKV implementation.
-
-## Twelve-setting comparison
-
-`matrix_policy.py` applies the fixed and CriticalKV selectors behind the four summarization hosts. `matrix_common.py` records model/host identities and the frozen task weights. `run_matrix_arm.py` runs one explicitly specified job through the original dynamic runner, checking its sample IDs, source hashes, physical KV size and output identity. Run it with `--job JOB.json --gpu DEVICE` after configuring a job for your local model, input-ID and output paths. It is a single-job runner, not a multi-server scheduler.
-
-`RANKKV_RELEASE_ROOT` defaults to the merged release root. Model defaults are Hugging Face identifiers; `RANKKV_LLAMA_MODEL`, `RANKKV_QWEN25_MODEL` and `RANKKV_QWEN3_MODEL` can point to downloaded models. Job-specific `model_path`, `ids_file`, output and source-hash entries must resolve in your environment. Existing inputs must keep their frozen IDs and generation settings. The original anonymous release supplies `assets/bins/keep_gini_quartile_bins_v2.json`.
-
-This historical job runner generated new controls; its experimental `g4` option disables the restart. The final paper uses the archived RankKV configuration from the original release. Do not substitute this diagnostic arm for the final RankKV reference. Pure-value results are reused per model rather than regenerated per host.
-
-`matthew_metrics.py` and `criticalkv_statistics.py` provide the FRI, grouping and paired source-document bootstrap computations. `fixed_lambda_audit.py` and `verify_generation_records.py` retain the corresponding record checks. Raw prediction/reference records are required to rerun these computations; the aggregate CSVs are sufficient to reconstruct the reported point tables.
-
-## LongBench and RULER components
-
-The `transfer/` directory includes:
-
-- `longbench_snapkv.py`: the native SnapKV RankKV press, CriticalKV press integration, frozen input formatting, and context-only generation functions.
-- `longbench_common.py`, `benchmark_scoring.py`: input identity helpers and official scoring. The latter's original RULER helper covers the initial two tasks; use `ruler13/metrics.py` for all thirteen tasks.
-- `longbench_guard_on/core.py`, `ruler13/protocol.py`: the frozen repetition restart and raw-trace/fallback resolution.
-- `ruler13/metrics.py`: all thirteen task families, official postprocessing and exact per-input fractions before task aggregation.
-- `third_party/`: the exact relevant LongBench/RULER scoring files and native kvpress source, with upstream licenses and provenance. Model weights and benchmark datasets must be obtained separately under their respective terms.
-
-From the merged release root, add `reproduction` and `reproduction/transfer` to `PYTHONPATH`. Install the original release requirements plus the dependencies listed in `transfer/third_party/kvpress_official/pyproject.toml` and the official benchmark scorers. `RANKKV_EXTRA_DEPS` optionally adds a local dependency directory. The optional guard evidence helper expects `paper/RankKV.tex` and the supplied `transfer/assets/decode_guard_tau_length_config.json`. Prepare its manuscript input from the included archive, at the merged release root:
-
-```bash
-tar -xzf paper/RankKV_source.tar.gz -C paper --strip-components=1 RankKV_source/RankKV.tex
-```
-
-Existing CPU checks can be run with:
-
-```bash
-PYTHONPATH="$PWD:$PWD/reproduction:$PWD/reproduction/transfer" python -m pytest -q \
-  reproduction/test_criticalkv_statistics.py \
-  reproduction/transfer/longbench_guard_on/test_guard.py \
-  reproduction/transfer/ruler13/test_guard_protocol.py
-```
-
-This update provides the comparison job runner, generation/scoring components and frozen aggregate evidence. It does not provide a complete portable input-generation and launch workflow for every new LongBench/RULER configuration. Infrastructure scheduling, GPU leases and notifications are deliberately omitted. The aggregate-data README specifies the reported experiment scope.
+The release includes scoring functions, the native generation adapter and the complete aggregate transfer tables. End-to-end generation for every transfer setting requires preparing the official benchmark inputs and connecting these components to the chosen model and host.

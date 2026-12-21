@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "file": "evidence/coverage_rankkv_minus_fixed.csv",
+      "purpose": "Direct paired RankKV-minus-fixed FRI contrasts for twelve fixed-reference coverage groups.",
+      "rows": 12,
+      "sha256": "de4056ea4d27084a938fd61bcc7c714241999f861627dbeb0e0fcb620709ba71"
+    },
+    {
+      "file": "evidence/external_methods_master.csv",
+      "purpose": "External comparison: twelve settings including Base, Full, RankKV, CriticalKV and Random.",
+      "rows": 60,
+      "sha256": "178cb445d6dadefe81c8de0400cc81568b6132a80212d814303bf7c5de47d26c"
+    },
+    {
+      "file": "evidence/external_methods_recovery_cost.csv",
+      "purpose": "Healthy/unhealthy group evidence for Base, RankKV, CriticalKV and Random.",
+      "rows": 48,
+      "sha256": "660c2fde2de5f6e26ba4be6c3e0b17cceca1d3bafb00caea0bbd4df672025a71"
+    },
+    {
+      "file": "evidence/fixed_rankkv_coverage_points.csv",
+      "purpose": "Fixed-weight coverage diagnostic: the same twelve groups for both methods.",
+      "rows": 24,
+      "sha256": "31757f516c30f69b72dadf64e148414028fff2da1b610ab83ec8a3f24e05bd62"
+    },
+    {
+      "file": "evidence/group_components.csv",
+      "purpose": "Base-defined group recovery and repetition on positive finite pairs from 718 prompts per model.",
+      "rows": 48,
+      "sha256": "46bba74040ce198ba44d4f08cdb7e3ab53c2114c100cb54cd542cee6dcb31ab7"
+    },
+    {
+      "file": "evidence/logic2_strategy_master_rows.csv",
+      "purpose": "Intervention-control comparison: twelve settings, four methods.",
+      "rows": 48,
+      "sha256": "72bc44ea7f7a363a6124d59f200ee154e858700f717915008cc73384f6d673d6"
+    },
+    {
+      "file": "evidence/longbench_group_means.csv",
+      "purpose": "LongBench only: complete group means including H, U and other groups.",
+      "rows": 96,
+      "sha256": "a1797e509b812d0083b35909df06f4d2a7d2356327e1349ed2ee99e57218c2fb"
+    },
+    {
+      "file": "evidence/longbench_overall.csv",
+      "purpose": "LongBench only: both predeclared grouping schemes and all methods/configurations.",
+      "rows": 72,
+      "sha256": "de5ea74def4128081deed00e2fcb5c19a6b5efe05ce7522ab7bf7247e992a88e"
+    },
+    {
+      "file": "evidence/longbench_tasks.csv",
+      "purpose": "LongBench task means for each model and protocol at both retention budgets.",
+      "rows": 96,
+      "sha256": "e4acd5939bd048d85298e146b61a8a7dc0e4593922ff070b1e5948de8e6d6271"
+    },
+    {
+      "file": "evidence/nested_fri_wins.csv",
+      "purpose": "FRI point wins on nested 150/200/250/300-prompt endpoints.",
+      "rows": 20,
+      "sha256": "8888ee7a45370408bc086ffe3893fe08496781ba49177fad47c59cc160220575"
+    },
+    {
+      "file": "evidence/nested_task_metrics.csv",
+      "purpose": "Task means, FRI with and without the repetition penalty, and individual Random seeds.",
+      "rows": 2112,
+      "sha256": "addfa76b6caf502d2e3610a457d5edc96f80f2346fcdf780c385bb34f2a03dd2"
+    },
+    {
+      "file": "evidence/ruler_N100/recovery_means.csv",
+      "purpose": "RULER final endpoint: group recovery, preservation and uncertainty.",
+      "rows": 96,
+      "sha256": "f00a481dd52490358f360119696a18ff8aa1872cdf1bcaad7fca0a2408895589"
+    },
+    {
+      "file": "evidence/ruler_N100/summary.csv",
+      "purpose": "RULER final 100-input-per-task endpoint: all twelve configurations.",
+      "rows": 12,
+      "sha256": "009cbe95253fed728d7fdba203fab8190e8088d8ab8a1e4bfc71d809a2c872f4"
+    },
+    {
+      "file": "evidence/ruler_N100/tasks.csv",
+      "purpose": "RULER final endpoint: all thirteen task scores and method/budget arms.",
+      "rows": 546,
+      "sha256": "8dac079a618710d87f52dd05340dbf4b52a6eeee10f63c30830977a376d0f702"
+    },
+    {
+      "file": "evidence/scoring_family_recovery_cost.csv",
+      "purpose": "Healthy/unhealthy group evidence for Base, fixed mu, pure value and RankKV.",
+      "rows": 48,
+      "sha256": "d6d39011e91416c3ce4d35396d990e91e4b7ebb1f425a9ee6d0bcfa7b6b23dcf"
+    }
+  ]
+}

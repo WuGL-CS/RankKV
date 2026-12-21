@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="588" viewBox="0 0 1120 588" role="img" aria-labelledby="title desc">
+  <title id="title">Change in Full-Referenced Index at 50% KV retention</title>
+  <desc id="desc">Each cell compares RankKV to the same host on one task. Model means weight all twelve displayed cells equally.</desc>
+  <rect width="1120" height="588" rx="20" fill="#f7f9fb"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="32" y="49" font-size="29" font-weight="700" fill="#142f42" text-anchor="start">ΔFRI   /   RankKV − host</text>
+    <text x="1086" y="48" font-size="23" font-weight="600" fill="#475f71" text-anchor="end">50% KV retention</text>
+    <text x="32" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="start">Model</text>
+    <text x="242" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="start">Task</text>
+    <text x="398" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="end">n</text>
+    <text x="500" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="middle">H2O</text>
+    <text x="668" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="middle">PyramidKV</text>
+    <text x="836" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="middle">SnapKV</text>
+    <text x="1004" y="101" font-size="21" font-weight="700" fill="#142f42" text-anchor="middle">Ada-SnapKV</text>
+    <text x="32" y="175" font-size="24" font-weight="700" fill="#142f42" text-anchor="start">Llama-3.1-8B</text>
+    <text x="32" y="207" font-size="21" font-weight="600" fill="#056967" text-anchor="start">mean +0.031</text>
+    <text x="242" y="145" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">QMSum</text>
+    <text x="398" y="145" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">124</text>
+    <rect x="418" y="118" width="164" height="39" rx="6" fill="#6aa5a5"/>
+    <text x="500" y="145" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.027</text>
+    <rect x="586" y="118" width="164" height="39" rx="6" fill="#297e7d"/>
+    <text x="668" y="145" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.047</text>
+    <rect x="754" y="118" width="164" height="39" rx="6" fill="#036865"/>
+    <text x="836" y="145" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.066</text>
+    <rect x="922" y="118" width="164" height="39" rx="6" fill="#599b9a"/>
+    <text x="1004" y="145" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.032</text>
+    <text x="242" y="188" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">GovReport</text>
+    <text x="398" y="188" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">194</text>
+    <rect x="418" y="161" width="164" height="39" rx="6" fill="#609f9e"/>
+    <text x="500" y="188" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.030</text>
+    <rect x="586" y="161" width="164" height="39" rx="6" fill="#6ea7a7"/>
+    <text x="668" y="188" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.026</text>
+    <rect x="754" y="161" width="164" height="39" rx="6" fill="#88b6b7"/>
+    <text x="836" y="188" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.019</text>
+    <rect x="922" y="161" width="164" height="39" rx="6" fill="#5c9d9c"/>
+    <text x="1004" y="188" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.031</text>
+    <text x="242" y="231" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">arXiv</text>
+    <text x="398" y="231" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">400</text>
+    <rect x="418" y="204" width="164" height="39" rx="6" fill="#529796"/>
+    <text x="500" y="231" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.034</text>
+    <rect x="586" y="204" width="164" height="39" rx="6" fill="#a1c5c6"/>
+    <text x="668" y="231" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.013</text>
+    <rect x="754" y="204" width="164" height="39" rx="6" fill="#71a9a9"/>
+    <text x="836" y="231" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.025</text>
+    <rect x="922" y="204" width="164" height="39" rx="6" fill="#90bbbc"/>
+    <text x="1004" y="231" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.017</text>
+    <path d="M32 252H1087" stroke="#d7e0e7"/>
+    <text x="32" y="316" font-size="24" font-weight="700" fill="#142f42" text-anchor="start">Qwen2.5-14B</text>
+    <text x="32" y="348" font-size="21" font-weight="600" fill="#056967" text-anchor="start">mean +0.018</text>
+    <text x="242" y="286" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">QMSum</text>
+    <text x="398" y="286" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">124</text>
+    <rect x="418" y="259" width="164" height="39" rx="6" fill="#609f9e"/>
+    <text x="500" y="286" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.030</text>
+    <rect x="586" y="259" width="164" height="39" rx="6" fill="#e1d0cd"/>
+    <text x="668" y="286" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">−0.006</text>
+    <rect x="754" y="259" width="164" height="39" rx="6" fill="#bdd5d8"/>
+    <text x="836" y="286" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.007</text>
+    <rect x="922" y="259" width="164" height="39" rx="6" fill="#ebe9eb"/>
+    <text x="1004" y="286" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">−0.001</text>
+    <text x="242" y="329" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">GovReport</text>
+    <text x="398" y="329" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">194</text>
+    <rect x="418" y="302" width="164" height="39" rx="6" fill="#297e7d"/>
+    <text x="500" y="329" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.047</text>
+    <rect x="586" y="302" width="164" height="39" rx="6" fill="#cddfe2"/>
+    <text x="668" y="329" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.004</text>
+    <rect x="754" y="302" width="164" height="39" rx="6" fill="#a9cacc"/>
+    <text x="836" y="329" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.011</text>
+    <rect x="922" y="302" width="164" height="39" rx="6" fill="#71a9a9"/>
+    <text x="1004" y="329" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.025</text>
+    <text x="242" y="372" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">arXiv</text>
+    <text x="398" y="372" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">400</text>
+    <rect x="418" y="345" width="164" height="39" rx="6" fill="#80b2b2"/>
+    <text x="500" y="372" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.021</text>
+    <rect x="586" y="345" width="164" height="39" rx="6" fill="#98c0c1"/>
+    <text x="668" y="372" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.015</text>
+    <rect x="754" y="345" width="164" height="39" rx="6" fill="#9cc2c4"/>
+    <text x="836" y="372" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.014</text>
+    <rect x="922" y="345" width="164" height="39" rx="6" fill="#267d7b"/>
+    <text x="1004" y="372" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.048</text>
+    <path d="M32 393H1087" stroke="#d7e0e7"/>
+    <text x="32" y="457" font-size="24" font-weight="700" fill="#142f42" text-anchor="start">Qwen3-32B</text>
+    <text x="32" y="489" font-size="21" font-weight="600" fill="#056967" text-anchor="start">mean +0.014</text>
+    <text x="242" y="427" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">QMSum</text>
+    <text x="398" y="427" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">124</text>
+    <rect x="418" y="400" width="164" height="39" rx="6" fill="#177471"/>
+    <text x="500" y="427" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.053</text>
+    <rect x="586" y="400" width="164" height="39" rx="6" fill="#dac0ba"/>
+    <text x="668" y="427" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">−0.010</text>
+    <rect x="754" y="400" width="164" height="39" rx="6" fill="#a9cacc"/>
+    <text x="836" y="427" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.011</text>
+    <rect x="922" y="400" width="164" height="39" rx="6" fill="#e4d9d8"/>
+    <text x="1004" y="427" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">−0.004</text>
+    <text x="242" y="470" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">GovReport</text>
+    <text x="398" y="470" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">194</text>
+    <rect x="418" y="443" width="164" height="39" rx="6" fill="#2c807e"/>
+    <text x="500" y="470" font-size="23" font-weight="600" fill="#ffffff" text-anchor="middle">+0.046</text>
+    <rect x="586" y="443" width="164" height="39" rx="6" fill="#e3ecef"/>
+    <text x="668" y="470" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.001</text>
+    <rect x="754" y="443" width="164" height="39" rx="6" fill="#eff3f7"/>
+    <text x="836" y="470" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">0.000</text>
+    <rect x="922" y="443" width="164" height="39" rx="6" fill="#428d8c"/>
+    <text x="1004" y="470" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.039</text>
+    <text x="242" y="513" font-size="21" font-weight="400" fill="#142f42" text-anchor="start">arXiv</text>
+    <text x="398" y="513" font-size="19" font-weight="400" fill="#526a7a" text-anchor="end">400</text>
+    <rect x="418" y="486" width="164" height="39" rx="6" fill="#eff3f7"/>
+    <text x="500" y="513" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">0.000</text>
+    <rect x="586" y="486" width="164" height="39" rx="6" fill="#cb9a8c"/>
+    <text x="668" y="513" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">−0.022</text>
+    <rect x="754" y="486" width="164" height="39" rx="6" fill="#98c0c1"/>
+    <text x="836" y="513" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.015</text>
+    <rect x="922" y="486" width="164" height="39" rx="6" fill="#4f9594"/>
+    <text x="1004" y="513" font-size="23" font-weight="600" fill="#0b2030" text-anchor="middle">+0.035</text>
+    <text x="32" y="565" font-size="19" font-weight="400" fill="#475f71" text-anchor="start">Each mean gives equal weight to 12 cells.</text>
+    <text x="1086" y="565" font-size="19" font-weight="400" fill="#475f71" text-anchor="end">Figure 4  /  rounded to 0.001</text>
+  </g>
+</svg>

@@ -15,5 +15,5 @@
     0.9,
     0.85
   ],
-  "note": "v2 quartile defaults (adaptive+guard v2); recalibrate via calibrate_keep_gini_bins.py --version v2 when headroom JSON is available."
+  "note": "Frozen keep-Gini thresholds and coverage floors used for the summarization experiments."
 }

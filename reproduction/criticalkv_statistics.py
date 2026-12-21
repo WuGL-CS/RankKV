@@ -1,8 +1,8 @@
 """Paired master and Matthew group statistics; no scalar winner criterion."""
 import numpy as np
-from fixed_lambda_audit import TASKS,METRICS
+from matrix_common import TASKS, METRICS
 from matthew_metrics import ratios,damage_group,global_fri,cluster_ci
-ALL_METRICS=(*METRICS,"official_rouge_l")
+
 
 def summarize(samples,by,reps=10000):
     arms=sorted({arm for ds,arm in by});master=[];task=[];boot={};rng=np.random.default_rng(20261108)
@@ -13,22 +13,22 @@ def summarize(samples,by,reps=10000):
         members=np.array([[metadata[sid]['document_sha256']==doc for sid in ids] for doc in docs],float)
         indices=rng.integers(0,len(docs),(reps,len(docs)))
         weights=members[indices].sum(axis=1);weights/=weights.sum(axis=1,keepdims=True)
-        arrays={arm:np.array([[float(by[(ds,arm)][sid][k]) for k in ALL_METRICS] for sid in ids]) for arm in arms}
+        arrays={arm:np.array([[float(by[(ds,arm)][sid][k]) for k in METRICS] for sid in ids]) for arm in arms}
         full=weights@arrays['full'][:,:3];full[:,2]=1-full[:,2]
         for arm in arms:
             rows=[by[(ds,arm)][sid] for sid in ids]
             raw=weights@arrays[arm];adjusted=raw[:,:3].copy();adjusted[:,2]=1-adjusted[:,2]
             with np.errstate(divide='ignore',invalid='ignore'):fri=np.cbrt(np.prod(adjusted/full,axis=1))
-            boot[(ds,arm)]={k:raw[:,i] for i,k in enumerate(ALL_METRICS)}|{'fri_global':fri}
-            task.append(dict(dataset=ds,arm=arm,n=len(ids),**{k:float(np.mean([float(r[k]) for r in rows])) for k in ALL_METRICS},
+            boot[(ds,arm)]={k:raw[:,i] for i,k in enumerate(METRICS)}|{'fri_global':fri}
+            task.append(dict(dataset=ds,arm=arm,n=len(ids),**{k:float(np.mean([float(r[k]) for r in rows])) for k in METRICS},
                              fri_global=global_fri([by[(ds,'full')][sid] for sid in ids],rows)))
     for arm in arms:
         rows=[r for r in task if r['arm']==arm]
-        master.append(dict(arm=arm,n=sum(r['n'] for r in rows),**{k:float(np.mean([r[k] for r in rows])) for k in (*ALL_METRICS,'fri_global')}))
+        master.append(dict(arm=arm,n=sum(r['n'] for r in rows),**{k:float(np.mean([r[k] for r in rows])) for k in (*METRICS,'fri_global')}))
     lookup={r['arm']:r for r in master};comparisons=[]
     pairs=[(a,'host') for a in arms]+[('g4','criticalkv')]
     for arm,ref in pairs:
-        for metric in (*ALL_METRICS,'fri_global'):
+        for metric in (*METRICS,'fri_global'):
             with np.errstate(invalid='ignore'):
                 draws=sum(boot[(ds,arm)][metric]-boot[(ds,ref)][metric] for ds in TASKS)/len(TASKS)
             finite=np.isfinite(draws);invalid=int((~finite).sum())

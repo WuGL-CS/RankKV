@@ -1,9 +1,10 @@
+import os
 from pathlib import Path
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-DEFAULT_MODEL_PATH = Path("/data/models/Meta-Llama-3.1-8B-Instruct")
+DEFAULT_MODEL_PATH = Path(os.environ.get("RANKKV_MODEL_PATH", "meta-llama/Llama-3.1-8B-Instruct"))
 
 
 def _is_mistral_family_path(model_path: str) -> bool:

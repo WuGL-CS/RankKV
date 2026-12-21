@@ -5,8 +5,7 @@ Locked official source:
   h2o_hf/utils_real_drop/modify_llama.py :: H2OKVCache_LayerWise
 
 Production protocol uses sink_size=4 + shared per-layer mask + deferred chunked
-prefill eviction. Exact keep-set parity at that config is **not** claimed here;
-see ``expansion_h2o_parity_gate.md``.
+prefill eviction. The parity test covers the restricted regime above.
 """
 
 from __future__ import annotations

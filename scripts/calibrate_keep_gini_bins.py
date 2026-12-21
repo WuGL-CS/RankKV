@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""Calibrate quintile bin edges for per-layer keep-Gini adaptive delta.
+"""Estimate keep-Gini cut points from prefill eviction logs.
 
-Collects per-(sample, layer) ``keep_gini`` from prefill eviction events in a
-headroom run (JSON NDJSON preferred; CSV ``eviction_layer_stats_json`` fallback),
-computes four quintile boundaries, and writes
-``rankkv/results/phase1/keep_gini_quintile_bins.json``.
-
-Usage:
-    python rankkv/scripts/calibrate_keep_gini_bins.py \
-        --run-dir rankkv/experiments/phase1_bgap/qmsum/runs/v008_qmsum_n20_hook_c1024_ndcg085_local512 \
-        [--output rankkv/results/phase1/keep_gini_quintile_bins.json]
+For an independent calibration, run
+    python scripts/calibrate_keep_gini_bins.py --version v2 --run-dir outputs/dev
+Use the supplied quartile cut points for the reported experiments.
 """
 from __future__ import annotations
 
@@ -40,12 +34,12 @@ from rankkv.adaptive_delta import (  # noqa: E402
     DELTA_TIERS_V5,
 )
 
-DEFAULT_OUTPUT = ROOT / "results" / "phase1" / "keep_gini_quintile_bins.json"
-DEFAULT_OUTPUT_V2 = ROOT / "results" / "phase1" / "keep_gini_quartile_bins_v2.json"
-DEFAULT_OUTPUT_V3 = ROOT / "results" / "phase1" / "keep_gini_tertile_bins_v3.json"
-DEFAULT_OUTPUT_V4 = ROOT / "results" / "phase1" / "keep_gini_quintile_bins_v4.json"
-DEFAULT_OUTPUT_V5 = ROOT / "results" / "phase1" / "keep_gini_sextile_bins_v5_safe.json"
-DEFAULT_OUTPUT_D9 = ROOT / "results" / "phase1" / "keep_gini_nonile_bins_d9.json"
+DEFAULT_OUTPUT = ROOT / "outputs" / "calibration" / "keep_gini_quintile_bins.json"
+DEFAULT_OUTPUT_V2 = ROOT / "outputs" / "calibration" / "keep_gini_quartile_bins_v2.json"
+DEFAULT_OUTPUT_V3 = ROOT / "outputs" / "calibration" / "keep_gini_tertile_bins_v3.json"
+DEFAULT_OUTPUT_V4 = ROOT / "outputs" / "calibration" / "keep_gini_quintile_bins_v4.json"
+DEFAULT_OUTPUT_V5 = ROOT / "outputs" / "calibration" / "keep_gini_sextile_bins_v5_safe.json"
+DEFAULT_OUTPUT_D9 = ROOT / "outputs" / "calibration" / "keep_gini_nonile_bins_d9.json"
 RK = "rankkv_dynamic_per_layer"
 
 

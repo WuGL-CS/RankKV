@@ -1,4 +1,4 @@
-"""Experiment-only host-preserving selectors; production and old campaigns stay immutable."""
+"""Host-preserving selectors for the summarization controls."""
 import hashlib
 import numpy as np
 
@@ -86,6 +86,8 @@ def install(job, callback):
     from matrix_common import STRATEGIES
     original_factory = rd._policy_factory
     host, arm = job['host'], job['arm']
+    if arm not in ('host', 'value', 'fixed_lambda', 'criticalkv'):
+        raise ValueError('Use the main runner for Full KV and RankKV')
     evidence_layers = {0, job['num_layers']//2, job['num_layers']-1}
 
     class MatrixPolicy(dp.RankKVPolicy):
@@ -100,10 +102,7 @@ def install(job, callback):
             if t != len(a) or self.freq_gamma or self.shuffle_v:
                 raise ValueError('Unexpected selector modifier')
             baseline = attention_keep(a, self.B, self.sink_size, self.local_size, host)
-            if arm == 'g4':
-                keep = super()._select_keep(a, t)
-                event = dict(self.last_select_stats or {})
-            elif arm == 'host' or (arm == 'fixed_lambda' and job['lambda'] == 0) or (
+            if arm == 'host' or (arm == 'fixed_lambda' and job['lambda'] == 0) or (
                     arm == 'criticalkv' and job['first_stage_ratio'] == 1):
                 keep, event = baseline, {}
             elif arm == 'fixed_lambda':
@@ -128,11 +127,10 @@ def install(job, callback):
                          selected_count=int(keep.sum()), candidate_count=t,
                          keep_sha256=hashlib.sha256(keep.tobytes()).hexdigest(),
                          signal='snap_pooled' if host == 'snap' else 'ada_collapse' if host == 'ada' else 'cumulative_attention',
-                         solver_calls=int(arm == 'g4'), floor_enforced=arm == 'g4')
-            if arm != 'g4':
-                event.update(ndcg_final=coverage, set_ndcg=coverage, ndcg_violation_flag=False,
-                             mu_star=job.get('lambda', 0.) if arm == 'fixed_lambda' else 0.,
-                             branch='matrix_'+arm, bisect_iters=0, expand_steps=0)
+                         solver_calls=0, floor_enforced=False)
+            event.update(ndcg_final=coverage, set_ndcg=coverage, ndcg_violation_flag=False,
+                         mu_star=job.get('lambda', 0.) if arm == 'fixed_lambda' else 0.,
+                         branch='matrix_'+arm, bisect_iters=0, expand_steps=0)
             self.last_select_stats = event
             self.matrix_events = getattr(self, 'matrix_events', 0) + 1
             if self.matrix_events <= 2 and self.matrix_layer in evidence_layers:
@@ -147,7 +145,7 @@ def install(job, callback):
             return original_factory(**kw)
         args = dict(budget=kw['budget'], sink_size=kw['sink_size'], local_size=kw['local_size'],
                     n_buffer=kw['overflow_ratio'], ndcg_mode='set',
-                    delta_mode=kw['delta_mode'] if arm == 'g4' else 'fixed', delta=kw['delta'],
+                    delta_mode='fixed', delta=kw['delta'],
                     gini_bin_edges=kw['gini_bin_edges'], delta_tiers=kw['delta_tiers'])
         if host == 'pyramid':
             args['budget'] = rd.pyramidkv_layer_budget(kw['budget'], kw['layer_idx'], kw['num_layers'],

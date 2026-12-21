@@ -23,16 +23,15 @@ def ruler_metric():
     return module,namespace['postprocess_pred']
 
 
-def aggregate_ruler(task,predictions,references):
-    module,postprocess=ruler_metric()
-    key={'niah_multikey_1':'niah','vt':'variable_tracking'}[task]
-    config=module.TASKS[key]
-    return config['metric_fn']([postprocess(p,config) for p in predictions],references)
+def aggregate_ruler(task, predictions, references):
+    """Return the official task score on the 0–100 scale."""
+    from ruler13.metrics import aggregate
+    return aggregate(task, predictions, references)
 
 
-def score(frozen,prediction):
-    if frozen.get('benchmark')=='ruler':
-        # Both selected tasks have either 1 or 5 references, so the upstream
-        # two-decimal percentage rounding is exact for each sample as well.
-        return aggregate_ruler(frozen['ruler_task'],[prediction],[frozen['answers']])/100
-    return longbench_score(frozen['dataset'],prediction,frozen['answers'],frozen['all_classes'])
+def score(frozen, prediction):
+    """Return one input's score before task-level rounding."""
+    if frozen.get('benchmark') == 'ruler':
+        from ruler13.metrics import contribution
+        return contribution(frozen['ruler_task'], prediction, frozen['answers'])['score']
+    return longbench_score(frozen['dataset'], prediction, frozen['answers'], frozen['all_classes'])

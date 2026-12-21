@@ -4,10 +4,9 @@ For every strategy the ONLY difference between the two runs is *when* the decode
 attention device->host copy happens; the GPU reduction is identical. Therefore the
 generated text and every discrete decode decision (keep masks, eviction counts,
 fallback step, argmax) MUST be exactly equal. Floating telemetry (NDCG, etc.) is
-compared with a tight tolerance. Any discrete mismatch fails the gate and blocks
-promotion of the optimized path into V2 data (see plan section 3).
+compared with a tight tolerance. Any discrete mismatch fails the test.
 
-Run on the experiment box (Qwen3-32B) with, e.g.::
+Run on a GPU with a local Qwen3-32B checkpoint::
 
     RANKKV_TEST_MODEL=/path/to/Qwen3-32B \
       python -m pytest tests/phase1/test_decode_batched_transfer_e2e.py -q
@@ -40,7 +39,11 @@ from eval.real_dynamic import (  # noqa: E402
 from model.loader import DEFAULT_MODEL_PATH, load_model_and_tokenizer  # noqa: E402
 from scripts.extract_attention import build_prompt  # noqa: E402
 
-SUBSET_FILE = ROOT / "results/phase1/subsets/qmsum_answerable_n20_seed42.txt"
+SUBSET_FILE = ROOT / "assets/subsets/qmsum_answerable_n20_seed42.txt"
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("RANKKV_TEST_MODEL", "").strip(),
+    reason="Set RANKKV_TEST_MODEL to a local checkpoint to run GPU parity tests.",
+)
 _FLAG = "RANKKV_BATCHED_TRANSFER"
 
 # (label, strategy, extra kwargs) — non-head arms exercise the batched path;

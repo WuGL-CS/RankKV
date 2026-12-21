@@ -1,0 +1,20 @@
+{
+  "job_id": "qmsum-g4-check",
+  "model": "llama8b",
+  "model_path": "meta-llama/Llama-3.1-8B-Instruct",
+  "host": "h2o",
+  "arm": "g4",
+  "dataset": "qmsum",
+  "ids_file": "assets/subsets/qmsum_expansion_protocol_smoke3_seed42.txt",
+  "n": 3,
+  "max_length": 16384,
+  "max_new_tokens": 256,
+  "chunk": 1024,
+  "dtype": "float16",
+  "num_layers": 32,
+  "gpu_count": 1,
+  "output": "outputs/qmsum-g4-check/results.csv",
+  "source_sha256": {
+    "assets/subsets/qmsum_expansion_protocol_smoke3_seed42.txt": "ebeea919d9757ee8890343d3a26a71ab85a7f6500562381ae98d42c426994c38"
+  }
+}

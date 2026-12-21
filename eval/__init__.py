@@ -8,12 +8,11 @@ from .ab_metrics import (
     extract_factual_units,
     reference_fact_coverage,
 )
-from .metrics import entity_recall, f1_score, ppl_placeholder
+from .metrics import entity_recall, f1_score
 
 __all__ = [
     "entity_recall",
     "f1_score",
-    "ppl_placeholder",
     "compute_native_score",
     "compute_fact_recall_proxy",
     "compute_unsupported_rate_proxy",

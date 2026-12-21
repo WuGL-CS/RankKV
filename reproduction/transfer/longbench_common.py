@@ -1,4 +1,4 @@
-"""Frozen inputs and official LongBench v1 scoring for the rebuttal campaign."""
+"""Input formatting and official LongBench v1 scoring."""
 from __future__ import annotations
 
 import hashlib
@@ -16,12 +16,6 @@ DEPS = Path(os.environ.get('RANKKV_EXTRA_DEPS', CODE / 'vendor_deps'))
 if DEPS.exists():
     sys.path.insert(0, str(DEPS))
 VENDOR = CODE / 'third_party/longbench'
-TASKS = {'multifieldqa_en': (150, 64), 'hotpotqa': (200, 32),
-         'trec': (200, 64), 'passage_retrieval_en': (200, 32)}
-ARMS = ('full', 'host', 'rankkv', 'criticalkv')
-LABELS = {'full': 'Full KV', 'host': 'Matched H2O', 'rankkv': 'H2O + RankKV G4',
-          'criticalkv': 'H2O + CriticalKV (dynamic adaptation)'}
-MODEL = os.environ.get('RANKKV_LLAMA_MODEL', 'meta-llama/Llama-3.1-8B-Instruct')
 G4_EDGES, G4_TIERS = (0.24, 0.28, 0.32), (1.0, 0.95, 0.90, 0.85)
 
 
@@ -53,14 +47,25 @@ def jsonl(path):
     return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
 
 
-def official_module(name):
-    # Load verbatim upstream files with their local sibling import, without
-    # replacing our eval package or implementing a second version of the metric.
-    sys.path.insert(0, str(VENDOR))
+def _load_module(name):
     spec = importlib.util.spec_from_file_location('longbench_official_' + name, VENDOR / (name + '.py'))
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def _load_scorer():
+    # The official eval.py imports its sibling as a top-level "metrics".
+    # Adding its directory to sys.path would shadow RankKV's eval package.
+    previous = sys.modules.get("metrics")
+    sys.modules["metrics"] = _load_module("metrics")
+    try:
+        return _load_module("eval")
+    finally:
+        if previous is None:
+            sys.modules.pop("metrics", None)
+        else:
+            sys.modules["metrics"] = previous
 
 
 _SCORER = None
@@ -69,7 +74,7 @@ _SCORER = None
 def score(dataset, prediction, answers, all_classes):
     global _SCORER
     if _SCORER is None:
-        _SCORER = official_module('eval')
+        _SCORER = _load_scorer()
     if dataset in ('trec', 'triviaqa', 'samsum', 'lsht'):
         prediction = prediction.lstrip('\n').split('\n')[0]
     if not answers:
@@ -140,16 +145,6 @@ def damage_group(full, host):
     if loss <= 0.05 + 1e-12:
         return 'preserved'
     return 'middle'
-
-
-def source_files():
-    files = [CODE / n for n in ('longbench_common.py', 'run_longbench.py', 'criticalkv_policy.py',
-        'prepare_longbench.py', 'queue_longbench.py', 'longbench_preflight.py',
-        'analyze_longbench.py', 'test_longbench_protocol.py')]
-    files += list(VENDOR.glob('*'))
-    for name in ('eval', 'rankkv', 'model', 'baselines', 'analysis'):
-        files += list((ROOT / 'rankkv' / name).rglob('*.py'))
-    return [p for p in sorted(set(files)) if p.is_file() and p.suffix != '.pyc']
 
 
 def check_sources(manifest):

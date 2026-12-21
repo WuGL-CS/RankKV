@@ -1,0 +1,39 @@
+name: Reproduction checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: CPU / Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Check measurements, figures and sample lists
+        run: |
+          python reproduction/verify_results.py
+          python scripts/render_summary.py --check
+          (cd assets/paired && sha256sum --check SHA256SUMS)
+          python reproduction/run_matrix_arm.py --job reproduction/qmsum_example.json --gpu 0 --check-only
+      - name: Run the selector and offline tests
+        run: |
+          python -m pip install -e . pytest
+          python examples/quickstart.py
+          python -m pytest -q \
+            tests/phase3/test_algorithm.py tests/phase3/test_adaptive_delta.py \
+            tests/phase3/test_info_value.py tests/phase3/test_buffer_eviction.py reproduction/

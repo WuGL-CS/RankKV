@@ -126,7 +126,3 @@ def fixed_entity_recall(prediction: str, gold_entities: list[str]) -> float | No
     pred_norm = normalize_answer_text(prediction)
     hits = sum(1 for entity in gold_entities if normalize_answer_text(entity) in pred_norm)
     return hits / len(gold_entities)
-
-
-def ppl_placeholder(*_args, **_kwargs) -> float:
-    raise NotImplementedError("PPL evaluation will be implemented in Phase 4")

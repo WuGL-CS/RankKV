@@ -6,14 +6,10 @@ import gc
 import hashlib
 import json
 import os
-import statistics
 import sys
 import time
 from datetime import datetime
 from pathlib import Path
-
-sys.stdout.reconfigure(line_buffering=True)
-sys.stderr.reconfigure(line_buffering=True)
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -35,7 +31,6 @@ from eval.ab_metrics import (
     compute_unsupported_rate_proxy,
     extract_factual_units,
 )
-from eval.judge_context import prefill_grounding_text
 from eval.metrics import token_f1_score
 from eval.real_dynamic import (
     _use_streaming_attention_path,
@@ -47,7 +42,6 @@ from rankkv.adaptive_delta import (
     DEFAULT_BINS_JSON_ENTROPY_V2,
     DEFAULT_BINS_JSON_ENTROPY_V5,
     DEFAULT_BINS_JSON_RHO_V1,
-    DEFAULT_BINS_JSON_V2,
     DEFAULT_BINS_JSON_V3,
     DEFAULT_BINS_JSON_V4,
     DEFAULT_BINS_JSON_V5,
@@ -65,7 +59,8 @@ from eval.simulation import simulate_kv_compression
 from model.loader import DEFAULT_MODEL_PATH, default_dual_gpu_max_memory, load_model_and_tokenizer
 from scripts.extract_attention import build_prompt
 
-RESULTS_DIR = ROOT / "results"
+RESULTS_DIR = ROOT / "outputs"
+DEFAULT_BINS_JSON_V2 = ROOT / "assets" / "bins" / "keep_gini_quartile_bins_v2.json"
 DEFAULT_OUTPUT_PATH = RESULTS_DIR / "headroom.csv"
 DEFAULT_STRATEGIES = ["full_kv", "h2o_dynamic_per_layer", "rankkv_dynamic_per_layer"]
 # Run dynamic strategies before full_kv on each sample so 16k full attention does not block H2O/RankKV.
@@ -136,10 +131,6 @@ def _apply_gpu_arg(gpu: str | None) -> None:
 def _sort_strategies_for_run(strategies: list[str]) -> list[str]:
     return sorted(strategies, key=lambda s: STRATEGY_RUN_ORDER.get(_resolve_strategy(s), 99))
 
-WANDB_PROJECT = "RankKV"
-WANDB_ENTITY = "wugl-hkust"
-WANDB_GROUP = "phase1_bgap"
-WANDB_TAGS = ["phase1", "bgap", "headroom", "adaptive_length"]
 
 STRATEGY_ALIAS = {
     "h2o_dynamic": "h2o_dynamic_per_layer",
@@ -324,148 +315,32 @@ def _select_reference(answers: list[str]) -> str:
 
 
 def _load_sample_ids_file(path: Path) -> list[str]:
-    if path is None or not path.exists():
-        return []
-    return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    ids = [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not ids:
+        raise ValueError(f"Empty sample ID file: {path}")
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"Duplicate sample ID in {path}")
+    return ids
 
 
 def _filter_samples_by_ids(samples: list[dict], sample_ids: list[str]) -> list[dict]:
+    """Keep dataset order and require a unique row for each requested ID."""
     if not sample_ids:
         return samples
     wanted = set(sample_ids)
+    seen: set[str] = set()
     selected: list[dict] = []
     for index, sample in enumerate(samples):
         sid = get_sample_id(sample, default=f"sample_{index:05d}")
         if sid in wanted:
+            if sid in seen:
+                raise ValueError(f"Duplicate dataset row for sample ID {sid}")
+            seen.add(sid)
             selected.append(sample)
-    if len(selected) != len(sample_ids):
-        missing = wanted - {get_sample_id(s, default=f"sample_{i:05d}") for i, s in enumerate(samples)}
-        print(f"[warn] {len(missing)} sample id(s) not found: {sorted(missing)[:5]}{' ...' if len(missing) > 5 else ''}", flush=True)
+    missing = wanted - seen
+    if missing:
+        raise ValueError(f"{len(missing)} sample ID(s) missing from dataset: {sorted(missing)[:5]}")
     return selected
-
-
-def maybe_init_wandb(args, dataset_name: str, strategy: str, alpha: float | None, n_actual: int):
-    if args.no_wandb:
-        return None
-    try:
-        import wandb
-    except ImportError:
-        print("[warn] wandb not installed; skipping W&B logging", flush=True)
-        return None
-    name = f"p1_{dataset_name}_{strategy}_b{int(args.budget_ratio * 100):02d}_n{n_actual}_s{args.seed}"
-    if alpha is not None:
-        name += f"_a{int(alpha * 100):03d}"
-    config = {
-        "phase": "phase1",
-        "stage": "bgap_headroom",
-        "dataset": dataset_name,
-        "strategy": strategy,
-        "alpha": alpha,
-        "budget_ratio": args.budget_ratio,
-        "max_length": args.max_length,
-        "max_new_tokens": args.max_new_tokens,
-        "truncation_mode": args.truncation_mode,
-        "delta": args.delta,
-        "sink_size": args.sink_size,
-        "local_size": args.local_size,
-        "seed": args.seed,
-        "overflow_ratio": args.overflow_ratio,
-        "n_samples": n_actual,
-        "sample_ids_file": str(args.sample_ids_file) if args.sample_ids_file else None,
-        "output_json_ndjson": True,
-        "dynamic_layer_parallel": False,
-        "profile_dynamic": getattr(args, "profile_dynamic", False),
-        "prefill_chunk_size": int(getattr(args, "prefill_chunk_size", 1)),
-        "freq_gamma": float(getattr(args, "freq_gamma", 0.0)),
-        "ndcg_mode": getattr(args, "ndcg_mode", "set"),
-        "delta_mode": getattr(args, "delta_mode", "fixed"),
-        "gini_lo": float(getattr(args, "gini_lo", 0.30)),
-        "gini_hi": float(getattr(args, "gini_hi", 0.70)),
-        "delta_hi": float(getattr(args, "delta_hi", 0.99)),
-        "delta_lo": float(getattr(args, "delta_lo", 0.85)),
-        "g0": float(getattr(args, "g0", 1.0)),
-        "g1": float(getattr(args, "g1", 0.8)),
-        "window_p": float(getattr(args, "window_p", 1.0)),
-        "w_cap": float(getattr(args, "w_cap", 0.15)),
-        "w_fixed": getattr(args, "w_fixed", None),
-    }
-    return wandb.init(
-        project=WANDB_PROJECT,
-        entity=WANDB_ENTITY,
-        group=WANDB_GROUP,
-        job_type="bgap_headroom",
-        name=name,
-        tags=WANDB_TAGS + [f"strategy:{strategy}"],
-        config=config,
-        reinit=True,
-    )
-
-
-def log_strategy_run(
-    run,
-    rows: list[dict],
-    dataset_name: str,
-    strategy: str,
-    csv_path: Path,
-    json_path: Path | None,
-    *,
-    profile_dir: Path | None = None,
-):
-    if run is None:
-        return
-    import wandb
-
-    successful = [r for r in rows if not r.get("error")]
-    if successful:
-        for key in ("NativeScore", "FactRecall_proxy", "TailFactRecall_proxy", "HeadFactRecall_proxy",
-                    "UnsupportedRate_proxy", "OutputLength",
-                    "prefill_tokens", "LenRatio", "FactDensity", "B_F1_optional", "H_AB_optional",
-                    "token_f1"):
-            values = [r.get(key) for r in successful if isinstance(r.get(key), (int, float))]
-            if values:
-                run.summary[f"{strategy}/{key}/mean"] = float(statistics.fmean(values))
-                if len(values) >= 2:
-                    run.summary[f"{strategy}/{key}/stdev"] = float(statistics.pstdev(values))
-        run.summary[f"{strategy}/n_effective"] = len(successful)
-        run.summary[f"{strategy}/n_failed"] = len(rows) - len(successful)
-
-    sample_cols = [
-        "sample_id", "strategy", "alpha", "prefill_chunk_size", "attention_prefill_path",
-        "NativeScore", "FactRecall_proxy", "TailFactRecall_proxy", "HeadFactRecall_proxy",
-        "UnsupportedRate_proxy",
-        "OutputLength", "prefill_tokens", "LenRatio", "FactDensity", "B_F1_optional", "H_AB_optional",
-        "token_f1", "error",
-    ]
-    table = wandb.Table(columns=sample_cols)
-    def _cell(row: dict, col: str):
-        v = row.get(col, "")
-        if v == "" and col not in ("sample_id", "strategy", "alpha", "error"):
-            return None
-        return v
-
-    for row in rows:
-        table.add_data(*[_cell(row, c) for c in sample_cols])
-    run.log({f"phase1/{dataset_name}/{strategy}/per_sample": table})
-
-    artifact = wandb.Artifact(
-        f"phase1_bgap_{dataset_name}_{strategy}",
-        type="evaluation",
-        description=f"Phase 1 B-gap headroom outputs for {dataset_name} / {strategy}",
-    )
-    if csv_path.exists():
-        artifact.add_file(str(csv_path))
-    if json_path is not None and json_path.exists():
-        artifact.add_file(str(json_path))
-    run.log_artifact(artifact)
-
-    if profile_dir is not None and profile_dir.is_dir() and any(profile_dir.iterdir()):
-        prof_art = wandb.Artifact(
-            f"phase1_profile_{dataset_name}_{strategy}",
-            type="profile",
-            description=f"rankkv/results/phase1/profile snapshot for {dataset_name} (first W&B strategy upload only)",
-        )
-        prof_art.add_dir(str(profile_dir))
-        run.log_artifact(prof_art)
 
 
 def _stamp_output_path(path: Path, ts: str, enabled: bool) -> Path:
@@ -636,13 +511,9 @@ def run(
             # unify reference length semantics to word-count for clearer interpretability
             ref_tokens_count = len(reference.split()) if reference else 0
             ref_fact_count = len(ref_units)
-            grounding_row = {
-                "max_length": int(args.max_length),
-                "truncation_mode": str(args.truncation_mode),
-            }
-            faithfulness_ctx, _ = prefill_grounding_text(
-                sample_for_prompt, grounding_row, model_path=str(args.model_path or DEFAULT_MODEL_PATH)
-            )
+            # Score faithfulness against just the prompt tokens visible at prefill.
+            encoded = tokenizer(prompt, truncation=True, max_length=args.max_length, return_tensors="pt")
+            faithfulness_ctx = tokenizer.decode(encoded["input_ids"][0], skip_special_tokens=True)
 
             _release_cuda_memory()
             for strategy_raw in _sort_strategies_for_run(args.strategies):
@@ -1192,8 +1063,8 @@ def run(
                     writer.writerow(row)
                     csv_fp.flush()
                     payload = {k: row[k] for k in row}
-                    # CSV already stores compact eviction_layer_stats_json. The full
-                    # per-layer dump is ~15 MB/sample on Pyramid/Snap and filled /home.
+                    # CSV already stores compact eviction_layer_stats_json. Full per-layer
+                    # diagnostics can exceed 15 MB per sample for PyramidKV and SnapKV.
                     json_fp.write(json.dumps(payload, ensure_ascii=False) + "\n")
                     json_fp.flush()
                     rows_by_strategy.setdefault(strategy, []).append(row)
@@ -1212,32 +1083,12 @@ def run(
     print(f"saved headroom CSV: {output_path}", flush=True)
     print(f"saved headroom JSON (NDJSON): {json_path}", flush=True)
 
-    if not args.no_wandb:
-        profile_snap = ROOT / "results" / "phase1" / "profile"
-        _profile_uploaded = False
-        for strategy, rows in rows_by_strategy.items():
-            alpha_for_run = None
-            if rows and rows[0].get("alpha") not in (None, ""):
-                try:
-                    alpha_for_run = float(rows[0]["alpha"])
-                except (TypeError, ValueError):
-                    alpha_for_run = None
-            run = maybe_init_wandb(args, dataset_name, strategy, alpha_for_run, n_actual=len(samples))
-            prof_arg = profile_snap if not _profile_uploaded else None
-            log_strategy_run(
-                run, rows, dataset_name, strategy, output_path, json_path, profile_dir=prof_arg
-            )
-            if prof_arg is not None:
-                _profile_uploaded = True
-            if run is not None:
-                run.finish()
-
     return rows_by_strategy
 
 
 def parse_args():
     parser = argparse.ArgumentParser(
-        description="Run Phase 1 B-gap / RankKV headroom evaluation",
+        description="Run RankKV and baseline evaluation",
         epilog=(
             "--eval-batch-size: default 1 (one sample per forward). Values >1 are not implemented; "
             "use multi-process × multi-GPU with batch=1 per process for throughput. "
@@ -1273,7 +1124,7 @@ def parse_args():
         default="set",
         help="NDCG variant for RankKV re-ranking: 'set' (canonical attention coverage), "
              "'pos' (FairSort-style 1/log2(pos+1) position discount), 'window' "
-             "(猜想3 Gini-gated 回马枪: no delta/bisection, W from keep-Gini, NDCG>=1-w), "
+             "(Gini-gated window: no delta/bisection, W from keep-Gini, NDCG>=1-w), "
              "'entropy_foam' (v1: K_eff=⌊M−N_eff⌋ + μ@δ), "
              "or 'entropy_foam_v2' (calibrated α·κ·M + w_cap + K_floor + μ@δ).",
     )
@@ -1330,7 +1181,7 @@ def parse_args():
         "--gini-bins-json",
         type=Path,
         default=None,
-        help="JSON with bin_edges for adaptive_keep_gini_discrete (default: keep_gini_quintile_bins.json).",
+        help="Bin edges and coverage tiers. Guard v2 uses assets/bins/keep_gini_quartile_bins_v2.json.",
     )
     parser.add_argument(
         "--gini-bin-edges",
@@ -1579,7 +1430,7 @@ def parse_args():
         default=1,
         help="Reserved: multi-sample batch (not implemented). Must be 1 for correct per-sample metrics.",
     )
-    parser.add_argument("--no-wandb", action="store_true")
+    parser.add_argument("--no-wandb", action="store_true", help="Compatibility flag. All outputs stay local.")
     parser.add_argument(
         "--gpu",
         type=str,
@@ -1616,6 +1467,8 @@ def _resolve_dtype(args) -> "torch.dtype":
     import torch
 
     name = getattr(args, "torch_dtype", None)
+    if name == "float16":
+        return torch.float16
     if name == "bfloat16":
         return torch.bfloat16
     if name == "float32":
@@ -1629,6 +1482,10 @@ def _resolve_dtype(args) -> "torch.dtype":
 
 def main() -> int:
     args = parse_args()
+    if args.gini_bins_json and not Path(args.gini_bins_json).is_file():
+        raise FileNotFoundError(f"Missing bin configuration: {args.gini_bins_json}")
+    if args.n_samples < 1:
+        raise ValueError("--n-samples must be positive")
     _apply_gpu_arg(getattr(args, "gpu", None))
     args.output_timestamp_enabled = not args.no_output_timestamp
     args.output_timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -1889,7 +1746,7 @@ def main() -> int:
     started_at = datetime.now().isoformat(timespec="seconds")
     print(f"[run_headroom] started at {started_at}", flush=True)
 
-    run(
+    rows_by_strategy = run(
         args=args,
         model=model,
         tokenizer=tokenizer,
@@ -1897,8 +1754,14 @@ def main() -> int:
         dataset_name=args.dataset,
         model_full_kv=model_full_kv,
     )
+    failures = sum(bool(row.get("error")) for rows in rows_by_strategy.values() for row in rows)
+    if failures:
+        print(f"[run_headroom] {failures} failed row(s). See the error column.", file=sys.stderr)
+        return 1
     return 0
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(line_buffering=True)
+    sys.stderr.reconfigure(line_buffering=True)
     raise SystemExit(main())

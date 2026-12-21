@@ -19,7 +19,11 @@ from eval.real_dynamic import PrefillParitySnapshot, run_real_dynamic_generation
 from model.loader import DEFAULT_MODEL_PATH, load_model_and_tokenizer
 from scripts.extract_attention import build_prompt
 
-SUBSET_FILE = ROOT / "results/phase1/subsets/qmsum_answerable_n20_seed42.txt"
+SUBSET_FILE = ROOT / "assets/subsets/qmsum_answerable_n20_seed42.txt"
+pytestmark = pytest.mark.skipif(
+    not os.environ.get("RANKKV_TEST_MODEL", "").strip(),
+    reason="Set RANKKV_TEST_MODEL to a local checkpoint to run GPU parity tests.",
+)
 
 
 def _require_gpu() -> None:
@@ -33,7 +37,7 @@ def _require_gpu() -> None:
 def _resolve_model_path() -> Path:
     env_path = os.environ.get("RANKKV_TEST_MODEL", "").strip()
     path = Path(env_path) if env_path else DEFAULT_MODEL_PATH
-    if not path.exists() and not env_path:
+    if not path.exists():
         pytest.fail(
             f"Model not found at {path}. Set RANKKV_TEST_MODEL to a local Llama-3.1-8B path."
         )

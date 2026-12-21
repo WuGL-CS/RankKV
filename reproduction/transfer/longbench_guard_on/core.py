@@ -1,12 +1,10 @@
 """The paper's frozen length-scaled Rep4 restart, without reference answers.
 
-The old calibration simulator uses max_new_tokens at the end check. Production
-uses actual generated length instead. This implementation follows production,
-including EOS-before-midpoint ordering, and generalizes it to every host.
+End checks use the actual generated length. An EOS at the midpoint skips
+the midpoint check and proceeds directly to the final check.
 """
 from __future__ import annotations
 
-from collections import Counter
 from dataclasses import asdict, dataclass
 import hashlib
 import json
@@ -42,16 +40,12 @@ def sha(path):
 def production_evidence(repository):
     root = Path(repository)
     config = root/'reproduction/transfer/assets/decode_guard_tau_length_config.json'
-    paper = root/'paper/RankKV.tex'
     raw = json.loads(config.read_text())
     if any(raw.get(k) != v for k, v in PRODUCTION.dictionary().items()
            if k not in ('version',)):
         raise ValueError('Production threshold config changed; review the paper before proceeding')
-    text = paper.read_text()
-    if 'The guard monitors Rep4' not in text or 'bare wrap' not in text:
-        raise ValueError('Paper guard description unavailable')
     return dict(config_path=str(config), config_sha256=sha(config),
-        paper_path=str(paper), paper_sha256=sha(paper), guard=PRODUCTION.dictionary(),
+        guard=PRODUCTION.dictionary(),
         end_threshold_length='actual_generated_tokens', comparator='strict_greater_than',
         eos_before_mid=True, fallback='matching_bare_host_from_scratch_once')
 

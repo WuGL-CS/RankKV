@@ -1,40 +1,47 @@
-"""Run one immutable matrix shard with resolved protocol and selector evidence."""
+"""Run one summarization method on an explicit set of sample IDs."""
 import argparse
-import csv
 import hashlib
 import json
 import os
 from pathlib import Path
+import shlex
 import sys
 import time
 
-from matrix_common import ROOT, STRATEGIES, read, sha, save
+from matrix_common import ARMS, ROOT, STRATEGIES, read, sha, save
 
 
 def command(job, gpu):
+    if job['arm'] not in ARMS:
+        raise ValueError("Unknown comparison arm: " + str(job["arm"]))
     strategy = 'full_kv' if job['arm'] == 'full' else STRATEGIES[job['host']]
-    args = ['run_headroom.py', '--gpu', gpu, '--model-path', job['model_path'],
+    args = ['scripts/run_headroom.py', '--gpu', gpu, '--model-path', job['model_path'],
             '--dataset', job['dataset'], '--sample-ids-file', job['ids_file'], '--n-samples', str(job['n']),
             '--max-length', str(job['max_length']), '--max-new-tokens', str(job['max_new_tokens']),
             '--budget-ratio', '.5', '--sink-size', '4', '--local-size', '512', '--overflow-ratio', '.1',
             '--prefill-chunk-size', str(job['chunk']), '--truncation-mode', 'middle', '--strategies', strategy,
             '--alphas', '.7', '--delta', '.85', '--ndcg-mode', 'set', '--delta-mode',
             'adaptive_keep_gini_discrete_v2' if job['arm'] == 'g4' else 'fixed',
-            '--adaptive-guard-version', '1', '--torch-dtype', job['dtype'], '--seed', '42',
+            '--adaptive-guard-version', '2' if job['arm'] == 'g4' else '1', '--torch-dtype', job['dtype'], '--seed', '42',
             '--no-output-timestamp', '--no-wandb', '--output', job['output']]
     if job['arm'] == 'g4':
-        args += ['--gini-bins-json', str(ROOT/'assets/bins/keep_gini_quartile_bins_v2.json')]
+        args += ['--decode-guard-tau-mode', 'length', '--gini-bins-json', str(ROOT/'assets/bins/keep_gini_quartile_bins_v2.json')]
     return args
 
 
 def validate_resolved(job, actual):
+    guard = job['arm'] == 'g4'
     expected = dict(model_path=job['model_path'], dataset=job['dataset'], n_samples=job['n'],
                     max_length=job['max_length'], max_new_tokens=job['max_new_tokens'],
                     prefill_chunk_size=job['chunk'], torch_dtype=job['dtype'], seed=42,
                     budget_ratio=.5, sink_size=4, local_size=512, overflow_ratio=.1,
-                    truncation_mode='middle', decode_guard=False, adaptive_guard_version=1,
+                    truncation_mode='middle', decode_guard=guard, adaptive_guard_version=2 if guard else 1,
                     ndcg_mode='set', delta_mode='adaptive_keep_gini_discrete_v2' if job['arm']=='g4' else 'fixed',
                     shuffle_v=False, freq_gamma=0.)
+    if guard:
+        expected.update(decode_guard_version=2, decode_guard_tau_mode='length',
+                        decode_guard_tau=.3, decode_guard_tau_l_ref=128,
+                        decode_guard_tau_beta=.15, decode_guard_tau_max=.65)
     for k, v in expected.items():
         if actual.get(k) != v:
             raise ValueError(f'Resolved protocol mismatch {k}: {actual.get(k)!r} != {v!r}')
@@ -44,19 +51,39 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--job', type=Path, required=True)
     p.add_argument('--gpu', required=True)
+    p.add_argument('--check-only', action='store_true',
+                   help='Verify input IDs and source hashes, then print the runner arguments without loading a model.')
     opt = p.parse_args()
     job = read(opt.job)
+    argv = command(job, opt.gpu)
+    ids = [line.strip() for line in Path(job['ids_file']).read_text().splitlines() if line.strip()]
+    if len(ids) != job['n'] or len(set(ids)) != job['n']:
+        raise ValueError('Expected one distinct sample ID per requested prompt')
     for path, digest in job['source_sha256'].items():
         if sha(path) != digest:
             raise ValueError('Frozen source changed: '+path)
+    for key in ('gpu_count', 'job_id', 'num_layers', 'model'):
+        if not job.get(key):
+            raise ValueError('Missing required job field: ' + key)
+    if job['arm'] == 'fixed_lambda' and 'lambda' not in job:
+        raise ValueError('Set lambda to the task-specific fixed weight')
+    if job['arm'] == 'criticalkv' and not {'first_stage_ratio', 'epsilon'} <= job.keys():
+        raise ValueError('Set first_stage_ratio and epsilon for CriticalKV')
+    if opt.check_only:
+        print('Underlying runner arguments (control selectors are installed by run_matrix_arm.py):')
+        print(shlex.join(argv[1:]))
+        return 0
     out = Path(job['output'])
-    if out.exists() or out.with_suffix('.resolved.json').exists():
+    if out.suffix != '.csv':
+        raise ValueError('Expected a .csv output path')
+    if any(out.with_suffix(suffix).exists() for suffix in
+           ('.csv', '.json', '.resolved.json', '.finished.json', '.command.json')):
         raise FileExistsError('Preserve existing attempt: '+str(out))
     out.parent.mkdir(parents=True, exist_ok=True)
     os.environ.update(CUDA_VISIBLE_DEVICES=opt.gpu, OMP_NUM_THREADS='4', MKL_NUM_THREADS='4',
                       OPENBLAS_NUM_THREADS='1', WANDB_MODE='offline', TOKENIZERS_PARALLELISM='false')
     for k in list(os.environ):
-        if k.startswith('RANKKV_'):
+        if k.startswith('RANKKV_') and k not in ('RANKKV_LONGBENCH_DIR', 'RANKKV_MAX_MEMORY_RESERVE'):
             os.environ.pop(k)
     sys.path.insert(0, str(ROOT))
     import scripts.run_headroom as runner
@@ -72,7 +99,10 @@ def main():
             raise RuntimeError('Selection outside sample generation')
         context['events'].append(dict(event))
 
-    if job['arm'] != 'full':
+    # Full and RankKV use the main runner directly, including its matching
+    # bare-host restart for RankKV. Only the controls replace the selector.
+    override = job['arm'] not in ('full', 'g4')
+    if override:
         install(job, record)
     original_crop = rd._apply_keep_mask_to_cache
     original_sync = rd._sync_policies_after_crop
@@ -110,8 +140,9 @@ def main():
                 value = getattr(target, key, None)
                 if value is not None and len(value) != expected:
                     raise ValueError('Policy state drift after crop: '+key)
-    rd._apply_keep_mask_to_cache = crop
-    rd._sync_policies_after_crop = sync
+    if override:
+        rd._apply_keep_mask_to_cache = crop
+        rd._sync_policies_after_crop = sync
     original_run = runner.run
     original_generate = runner.run_real_dynamic_generation
 
@@ -123,7 +154,7 @@ def main():
         validate_resolved(job, vars(kw['args']))
         resolved_args=json.loads(json.dumps(vars(kw['args']),default=str))
         save(out.with_suffix('.resolved.json'), dict(resolved_args, experiment_job=job,
-             assigned_gpus=opt.gpu, selector_override='matrix_v1',
+             assigned_gpus=opt.gpu, selector_override='matrix_v1' if override else None,
              enforced_coverage_floor='frozen_G4' if job['arm']=='g4' else None))
         return original_run(**kw)
 
@@ -145,8 +176,9 @@ def main():
             context['events'] = None
 
     runner.run = audited_run
-    runner.run_real_dynamic_generation = generate
-    sys.argv = command(job, opt.gpu)
+    if override:
+        runner.run_real_dynamic_generation = generate
+    sys.argv = argv
     save(out.with_suffix('.command.json'), sys.argv)
     started, code, error = time.time(), 1, None
     try:

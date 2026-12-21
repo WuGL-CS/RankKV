@@ -3,7 +3,7 @@ from collections import Counter
 from statistics import mean
 import math
 import numpy as np
-from fixed_lambda_audit import TASKS,METRICS
+from matrix_common import TASKS, METRICS
 
 def fri(full,row):
     d=[float(full['NativeScore']),float(full['FactRecall_proxy']),1-float(full['UnsupportedRate_proxy'])]
@@ -25,7 +25,7 @@ def audit_numerics(samples,rows,analysis):
         if a is None or b is None:
             if a is not None or b is not None:raise ValueError(label+': None mismatch')
         elif not math.isclose(a,b,rel_tol=1e-10,abs_tol=1e-10):raise ValueError(label+': numeric mismatch')
-    fields=(*METRICS,'official_rouge_l');task={};master={};membership={};fvalues={}
+    fields=METRICS;task={};master={};membership={};fvalues={}
     for ds in TASKS:
         ids=[sid for task,sid in metadata if task==ds]
         full={k:mean(float(rows[(ds,'full',sid)][k]) for sid in ids) for k in fields}

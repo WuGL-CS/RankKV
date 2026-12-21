@@ -3,7 +3,7 @@
 DEPRECATED: linear ``max_multiplier/min_multiplier`` homemade pyramid.
 Use ``official_pyramidkv_layer_budget`` only.
 
-Fair protocol (see ``.cursor/rules/rankkv-pyramidkv-fair-protocol.mdc``):
+Evaluation protocol:
 - Base capacity ``C`` matches H2O/RankKV uniform budget (``budget_ratio``).
 - Only layer-wise ``{B_ℓ}`` differs (official beta=20 pyramid).
 - ``local_size`` / ``sink_size`` aligned with the RankKV arm under comparison.

@@ -1,22 +1,30 @@
-.env.judge
+# Python environments and build products
+.venv/
+venv/
 __pycache__/
 *.py[cod]
 *.so
 *.egg-info/
-.history/
+build/
+dist/
 .pytest_cache/
+.coverage
+.ipynb_checkpoints/
 
-# Secrets / local env
+# Local data, weights and experiment outputs
 .env
 .env.*
-!.env.judge.example
-
-# Heavy / non-repro dumps
-results/
-experiments/phase1_bgap/
-**/__pycache__/
+.cache/
+outputs/
+checkpoints/
+wandb/
 *.csv
+*.jsonl
 *.pt
 *.bin
 *.safetensors
-wandb/
+
+# Curated, aggregate measurements
+!/results/**/*.csv
+!/assets/figures/summary.csv
+/RankKV_source/

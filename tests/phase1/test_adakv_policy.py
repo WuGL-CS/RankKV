@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import time
-
 import numpy as np
 import pytest
 
@@ -85,16 +83,13 @@ def test_ada_head_budgets_matches_legacy_on_random():
         assert np.array_equal(new, exp)
 
 
-def test_ada_head_budgets_gov_scale_fast_and_parity():
-    """Qwen3-32B Gov middle: H=64, M≈14842, B≈7163. Repair used to be ~2s/layer."""
+def test_ada_head_budgets_gov_scale_parity():
+    """Use GovReport-scale head and token counts for exact integer parity."""
     rng = np.random.default_rng(0)
     h, m, b = 64, 14842, 7163
     hs = rng.random((h, m))
-    t0 = time.perf_counter()
     budgets = ada_head_budgets(hs, b, floor_alpha=0.5)
-    elapsed = time.perf_counter() - t0
     assert int(budgets.sum()) == b
-    assert elapsed < 0.25, f"ada_head_budgets Gov-scale took {elapsed:.3f}s"
 
     floor_ratio = 0.5
     floor_cap = int(b * floor_ratio)
@@ -106,32 +101,21 @@ def test_ada_head_budgets_gov_scale_fast_and_parity():
     raw = np.clip(
         np.round(counts * (1.0 - floor_ratio) + float(floor_cap)).astype(int), 0, m
     )
-    t1 = time.perf_counter()
     legacy = _legacy_redistribute(raw, counts, b, m)
-    legacy_s = time.perf_counter() - t1
     assert np.array_equal(budgets, legacy)
-    assert legacy_s > elapsed
 
 
-def test_collapse_64_layers_under_5s():
-    """Prefill policy A/B: 64-layer collapse at Gov dims must be << 131s."""
+def test_gov_scale_collapse_preserves_budget_across_layers():
+    """Check invariants independent of CPU speed and concurrent workloads."""
     rng = np.random.default_rng(1)
     h, t = 64, 15358
-    sink, local, B = 4, 512, 7679
-    heads = rng.random((h, t))
-    t0 = time.perf_counter()
-    diag = {}
-    s = None
-    for _ in range(64):
-        s, diag = ada_snap_collapse_from_heads(
-            heads, sink_size=sink, local_size=local, budget=B, floor_alpha=0.5
+    sink, local, budget = 4, 512, 7679
+    for _ in range(2):
+        scores, diag = ada_snap_collapse_from_heads(
+            rng.random((h, t)), sink_size=sink, local_size=local, budget=budget, floor_alpha=0.5
         )
-    elapsed = time.perf_counter() - t0
-    assert s is not None and s.shape == (t,)
-    assert int(diag["ada_budget_sum"]) == int(diag["ada_b_eff"])
-    assert elapsed < 5.0, (
-        f"64-layer Gov collapse took {elapsed:.3f}s (want <5s vs old ~131s)"
-    )
+        assert scores.shape == (t,)
+        assert int(diag["ada_budget_sum"]) == int(diag["ada_b_eff"]) == budget - sink - local
 
 
 def test_collapse_ada_scores_respects_topk():
