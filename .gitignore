@@ -18,13 +18,20 @@ dist/
 outputs/
 checkpoints/
 wandb/
+# Existing result tables remain tracked. New CSV exports stay local.
 *.csv
 *.jsonl
+*.ndjson
+*.parquet
+*.log
+*.resolved.json
+*.command.json
+*.finished.json
+selection_audits/
 *.pt
 *.bin
 *.safetensors
 
-# Curated, aggregate measurements
-!/results/**/*.csv
-!/assets/figures/summary.csv
+# Local paper builds and presentation files
 /RankKV_source/
+*.pptx

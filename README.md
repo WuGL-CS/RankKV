@@ -1,23 +1,23 @@
-<p align="center">
-  <img src="assets/figures/rankkv.svg" width="100%" alt="RankKV swaps token 3 for token 4 while keeping four slots and 95.37% of the host attention score.">
-</p>
-
-<h1 align="center">Reversing the Matthew Split in KV Retention</h1>
+<h1 align="center">
+  <img src="assets/figures/rankkv.svg" width="100%" alt="RankKV — Reversing the Matthew Split in KV Retention">
+</h1>
 
 <p align="center">
-  <a href="paper/RankKV.pdf"><strong>Paper</strong></a> &nbsp;·&nbsp;
-  <a href="docs/quickstart.md"><strong>Quickstart</strong></a> &nbsp;·&nbsp;
-  <a href="docs/paired.md"><strong>Experiments</strong></a> &nbsp;·&nbsp;
-  <a href="results/README.md"><strong>Results</strong></a>
+  <a href="paper/RankKV.pdf"><img src="assets/badges/paper.svg" alt="Paper · PDF"></a>
+  <a href="docs/quickstart.md"><img src="assets/badges/quickstart.svg" alt="Quickstart · CPU"></a>
+  <a href="docs/paired.md"><img src="assets/badges/experiments.svg" alt="Experiments · Paired"></a>
+  <a href="results/README.md"><img src="assets/badges/results.svg" alt="Results · CSV"></a>
 </p>
 
-**Why does the same KV budget leave some answers intact and damage others?** We call this uneven loss the *Matthew split*. RankKV revisits the tokens a compressor chooses to keep. It can recover a token with high information value while preserving a minimum share of the original attention score.
+**RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
-RankKV works with **H2O, PyramidKV, SnapKV and Ada-SnapKV**. It keeps the same number of cache entries and requires no training.
+[![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](assets/figures/method.png)](assets/figures/method.png)
+
+**[Figure 2](paper/RankKV.pdf) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
 
 ## Try one eviction
 
-With Python 3.10+ and NumPy, you can reproduce the example above on CPU.
+Run a smaller example on CPU with Python 3.10+. The only dependency is NumPy.
 
 ```bash
 git clone https://github.com/WuGL-CS/RankKV.git
@@ -33,9 +33,10 @@ Swaps          1
 Coverage       95.37% (floor 95.00%)
 ```
 
-In this [eight-token example](examples/quickstart.py), token 4 has lower attention and higher information value than token 3. Swapping them leaves 2.06 of the original 2.16 attention mass. The floor applies to this selection step. Output quality is measured separately.
+In this [eight-token example](examples/quickstart.py), token 4 has lower attention and higher information value than token 3. The swap keeps 2.06 of the original 2.16 attention mass. The floor constrains this step. Output quality is measured separately.
 
-## How RankKV selects tokens
+<details>
+<summary><strong>How does the selector decide which tokens to swap?</strong></summary>
 
 1. **Start from the host.** Keep the protected prefix and recent window. For the remaining $B$ slots, the host proposes a set $S^*$ using attention scores $a_i$.
 2. **Set the floor.** The Gini coefficient of the scores in $S^*$ selects a [coverage floor](assets/bins/keep_gini_quartile_bins_v2.json) of 1.00, 0.95, 0.90 or 0.85. More concentrated attention allows more room for swaps.
@@ -49,19 +50,28 @@ $$
 
 The [generation runner](scripts/run_headroom.py) also checks for repeated four-grams. When repetition exceeds the length-dependent threshold, generation restarts with the base compressor.
 
+</details>
+
 ## Where it helps
 
 At **50% KV retention**, the average change is positive for each model. The largest gain is on Llama-3.1-8B with SnapKV on QMSum. Five of the 24 Qwen comparisons are negative, all with PyramidKV or Ada-SnapKV.
 
 [![Figure 4. Mean changes in FRI across 12 cells per model are +0.031 for Llama-3.1-8B, +0.018 for Qwen2.5-14B and +0.014 for Qwen3-32B.](assets/figures/summary.svg)](assets/figures/summary.csv)
 
-The **Full-Referenced Index (FRI)** combines task score, factual recall and source support relative to Full KV. Each cell compares RankKV with its own host on identical prompts. [Figure data](assets/figures/summary.csv) · [Scoring details](results/README.md#paired-comparisons) · [Render the figure](scripts/render_summary.py)
+The **Full-Referenced Index (FRI)** combines task score, factual recall and source support relative to Full KV. Each cell compares RankKV with its host on the same prompts. [Figure data](assets/figures/summary.csv) · [Scoring details](results/README.md#paired-comparisons) · [Render the figure](scripts/render_summary.py)
 
-**The trade-off is visible at the prompt level.** With H2O, mean per-prompt FRI rose by 0.095 to 0.141 across the three models on prompts that lost at least 10% under compression. It fell by 0.022 to 0.036 on prompts that lost less than 2%. The paper reports the sample counts and component scores in Section 6.
+**The Matthew split.** At the same budget, some prompts lose very little fidelity while others degrade sharply. With H2O, RankKV helped the most on severely affected prompts. Prompts that H2O already handled well saw a smaller drop on average.
+
+| Initial FRI loss with H2O | Llama-3.1-8B | Qwen2.5-14B | Qwen3-32B |
+| :--- | ---: | ---: | ---: |
+| At least 10% | +0.110 | +0.095 | +0.141 |
+| Less than 2% | −0.036 | −0.022 | −0.034 |
+
+These are mean **per-prompt** changes in FRI, pooled across tasks within each model. [Section 6](paper/RankKV.pdf) gives the group sizes and component scores.
 
 ### Paired controls and transfer
 
-On a matched [300-prompt subset](assets/paired/README.md), RankKV scored higher than the base compressor in **9 of 12** model–host settings. It also led in 9 of 12 settings against a tuned fixed weight, 9 of 12 against the CriticalKV adaptation and 6 of 12 against pure value. These are task-averaged FRI point comparisons.
+On a matched [300-prompt subset](assets/paired/README.md), RankKV had higher task-averaged FRI than the host in **9 of 12** model–host settings. The [paired comparisons](results/README.md#paired-comparisons) also cover fixed weights, CriticalKV, pure value and random eviction.
 
 The transfer experiments use **official benchmark points**. Each range covers two models at 20% and 40% retention. Gains were consistent for native SnapKV and mixed for the two dynamic hosts.
 

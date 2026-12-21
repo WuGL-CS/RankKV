@@ -6,6 +6,8 @@ Run all commands from the repository root. The selector works with Python 3.10+ 
 
 ## Inspect one eviction
 
+![The host keeps positions 0, 1, 2 and 3. RankKV swaps position 3 for position 4 at 95.37% coverage.](../assets/figures/quickstart.svg)
+
 ```bash
 python -m venv .venv
 source .venv/bin/activate

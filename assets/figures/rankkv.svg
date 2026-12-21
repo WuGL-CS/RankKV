@@ -1,78 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="284" viewBox="0 0 1160 284" role="img" aria-labelledby="title desc">
-  <title id="title">RankKV · Training-free reranking for KV caches</title>
-  <desc id="desc">The CPU example keeps four of eight tokens. Replacing token 3 with token 4 retains 95.37% of the original attention score, above the 95% floor.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="188" viewBox="0 0 1200 188" role="img" aria-labelledby="title">
+  <title id="title">RankKV · Reversing the Matthew Split in KV Retention</title>
   <defs>
-    <linearGradient id="ink" x1="0" x2="1" y1="0" y2="0.4">
+    <linearGradient id="ink" x2="1" y2=".4">
       <stop stop-color="#09182a"/>
-      <stop offset="1" stop-color="#10273d"/>
+      <stop offset=".55" stop-color="#10283d"/>
+      <stop offset="1" stop-color="#0b2535"/>
     </linearGradient>
-    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
-      <circle cx="1" cy="1" r="1" fill="#c2fff2" opacity=".09"/>
+    <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#ddffff" opacity=".11"/>
     </pattern>
+    <clipPath id="frame"><rect width="1200" height="188" rx="19"/></clipPath>
   </defs>
-  <rect width="1160" height="284" rx="22" fill="url(#ink)"/>
-  <rect width="468" height="284" rx="22" fill="url(#dots)"/>
-  <path d="M460 40V244" stroke="#344b60"/>
-  <g font-family="Arial, Helvetica, sans-serif">
-    <g transform="translate(52 61)">
-      <path d="M0 13 34 0 68 13 34 26Z" fill="#9ff7e6"/>
-      <path d="M0 23 34 36 68 23V35L34 48 0 35Z" fill="#41bcaf"/>
-      <path d="M0 45 34 58V70L0 57Z" fill="#278484"/>
-      <path d="M43 54 77 41V53L43 66Z" fill="#ffcb85"/>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="188" fill="url(#ink)"/>
+    <rect width="462" height="188" fill="url(#dots)"/>
+    <g fill="none" stroke="#5bd2c4" stroke-width="1.3" opacity=".25">
+      <path d="M785 196Q1050 190 1140 100"/>
+      <path d="M805 196Q1058 181 1148 82"/>
+      <path d="M825 196Q1066 172 1156 64"/>
+      <path d="M845 196Q1074 163 1164 46"/>
+      <path d="M865 196Q1082 154 1172 28"/>
+      <path d="M885 196Q1090 145 1180 10"/>
+      <path d="M905 196Q1098 136 1188 -8"/>
+      <path d="M925 196Q1106 127 1196 -26"/>
+      <path d="M945 196Q1114 118 1204 -44"/>
+      <path d="M965 196Q1122 109 1212 -62"/>
+      <path d="M985 196Q1130 100 1220 -80"/>
+      <path d="M1005 196Q1138 91 1228 -98"/>
+      <path d="M1025 196Q1146 82 1236 -116"/>
+      <path d="M1045 196Q1154 73 1244 -134"/>
     </g>
-    <text x="148" y="121" font-weight="700" font-size="74" letter-spacing="-3" fill="#f5f9ff">Rank<tspan fill="#8ce7db">KV</tspan></text>
-    <g font-size="30" fill="#dfebf5">
-      <text x="52" y="183">Training-free reranking</text>
-      <text x="52" y="222">for KV caches</text>
-    </g>
-    <g font-size="17" font-weight="700" letter-spacing="2" fill="#9ab3c9">
-      <text x="509" y="45">ONE EVICTION</text>
-      <text x="1100" y="45" text-anchor="end">4 OF 8 TOKENS</text>
-    </g>
-    <g font-size="24" font-weight="700">
-      <text x="509" y="99" fill="#e4eef7">Host</text>
-      <text x="509" y="187" fill="#8ce7db">RankKV</text>
-    </g>
-    <g font-size="23" text-anchor="middle" font-weight="700">
-    <rect x="662" y="68" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="685" y="99" fill="#0e2c3b">0</text>
-    <rect x="718" y="68" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="741" y="99" fill="#0e2c3b">1</text>
-    <rect x="774" y="68" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="797" y="99" fill="#0e2c3b">2</text>
-    <rect x="830" y="68" width="46" height="46" rx="9" fill="#ffcb85" stroke="#ffcb85"/>
-    <text x="853" y="99" fill="#392713">3</text>
-    <rect x="886" y="68" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="909" y="99" fill="#9eb2c6">4</text>
-    <rect x="942" y="68" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="965" y="99" fill="#9eb2c6">5</text>
-    <rect x="998" y="68" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="1021" y="99" fill="#9eb2c6">6</text>
-    <rect x="1054" y="68" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="1077" y="99" fill="#9eb2c6">7</text>
-    <rect x="662" y="156" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="685" y="187" fill="#0e2c3b">0</text>
-    <rect x="718" y="156" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="741" y="187" fill="#0e2c3b">1</text>
-    <rect x="774" y="156" width="46" height="46" rx="9" fill="#8ce7db" stroke="#8ce7db"/>
-    <text x="797" y="187" fill="#0e2c3b">2</text>
-    <rect x="830" y="156" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="853" y="187" fill="#9eb2c6">3</text>
-    <rect x="886" y="156" width="46" height="46" rx="9" fill="#ffcb85" stroke="#ffcb85"/>
-    <text x="909" y="187" fill="#392713">4</text>
-    <rect x="942" y="156" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="965" y="187" fill="#9eb2c6">5</text>
-    <rect x="998" y="156" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="1021" y="187" fill="#9eb2c6">6</text>
-    <rect x="1054" y="156" width="46" height="46" rx="9" fill="#172e45" stroke="#345168"/>
-    <text x="1077" y="187" fill="#9eb2c6">7</text>
-    </g>
-    <path d="M853 119V123Q853 135 865 135H897Q909 135 909 148M903 143L909 150 915 143" fill="none" stroke="#ffcb85" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M509 220H1100" stroke="#344b60"/>
-    <g font-size="21" fill="#cadbe9">
-      <text x="509" y="255"><tspan fill="#ffcb85" font-weight="700">1</tspan> swap</text>
-      <text x="662" y="255"><tspan fill="#8ce7db" font-weight="700">95.37%</tspan> attention coverage</text>
-      <text x="1100" y="255" text-anchor="end">95% floor</text>
+  </g>
+  <g transform="translate(54 56) scale(1.06)">
+    <path d="M0 13 34 0 68 13 34 26Z" fill="#9ff7e6"/>
+    <path d="M0 23 34 36 68 23V35L34 48 0 35Z" fill="#41bcaf"/>
+    <path d="M0 45 34 58V70L0 57Z" fill="#278484"/>
+    <path d="M43 54 77 41V53L43 66Z" fill="#ffcb85"/>
+  </g>
+  <path d="M462 41V147" stroke="#385465" stroke-width="2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#f5f9ff">
+    <text x="154" y="122" font-weight="700" font-size="78" letter-spacing="-3">Rank<tspan fill="#8ce7db">KV</tspan></text>
+    <g font-size="43" font-weight="600" letter-spacing="-.8">
+      <text x="512" y="83">Reversing the Matthew Split</text>
+      <text x="512" y="137">in KV Retention</text>
     </g>
   </g>
 </svg>
