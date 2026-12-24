@@ -73,9 +73,9 @@ These are mean **per-prompt** changes in FRI, pooled across tasks within each mo
 
 On a matched [300-prompt subset](assets/paired/README.md), RankKV had higher task-averaged FRI than the host in **9 of 12** model–host settings. The [paired comparisons](results/README.md#paired-comparisons) also cover fixed weights, CriticalKV, pure value and random eviction.
 
-The transfer experiments use **official benchmark points**. Each range covers two models at 20% and 40% retention. Gains were consistent for native SnapKV and mixed for the two dynamic hosts.
+The transfer experiments use **official benchmark points**. Each range covers two models at 20% and 40% retention. Gains were consistent for SnapKV and mixed for the two dynamic hosts.
 
-| RankKV minus host | Native SnapKV | Dynamic H2O | Dynamic PyramidKV |
+| RankKV minus host | SnapKV | Dynamic H2O | Dynamic PyramidKV |
 | :--- | ---: | ---: | ---: |
 | [LongBench · 16 tasks](results/evidence/longbench_tasks.csv) | +2.81 to +4.45 | −1.82 to +0.17 | −2.01 to +0.12 |
 | [RULER · 13 tasks at 16k](results/evidence/ruler_N100/tasks.csv) | +11.63 to +30.05 | −0.62 to +3.58 | −1.67 to +2.71 |

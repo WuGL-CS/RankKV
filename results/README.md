@@ -61,7 +61,7 @@ $$
 
 The two models are Llama-3.1-8B-Instruct (`llama`) and Mistral-7B (`second` on LongBench, `mistral` on RULER). Each protocol has four settings across two models and two retention budgets, 40% and 20%. Compare methods within each setting. Scores use official task metrics on a 0–100 scale, with equal weight per task.
 
-| RankKV minus Base, range across four settings | Native SnapKV | Dynamic H2O | Dynamic PyramidKV |
+| RankKV minus Base, range across four settings | SnapKV | Dynamic H2O | Dynamic PyramidKV |
 | --- | ---: | ---: | ---: |
 | LongBench, 16 tasks and 3,750 inputs | +2.81 to +4.45 | −1.82 to +0.17 | −2.01 to +0.12 |
 | RULER at 16k, 13 tasks and 1,300 inputs | +11.63 to +30.05 | −0.62 to +3.58 | −1.67 to +2.71 |

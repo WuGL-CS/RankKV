@@ -48,11 +48,11 @@ Use the three-prompt example for an integration check. For the [paired 300-promp
 | Task | Entry points |
 | --- | --- |
 | Format and score LongBench v1 inputs | [`longbench_common.score`](transfer/longbench_common.py) calls the official task metric with the original reference semantics. |
-| Compress the context before the question | [`context_question_input`, `make_press`, `context_only_generate`](transfer/longbench_snapkv.py) provide the native SnapKV path, with per-head selection and a 64-token observation window. Pass the retained fraction, 0.4 or 0.2, to `make_press`. |
+| Compress the context before the question | [`context_question_input`, `make_press`, `context_only_generate`](transfer/longbench_snapkv.py) provide the SnapKV path, with per-head selection and a 64-token observation window. Pass the retained fraction, 0.4 or 0.2, to `make_press`. |
 | Apply the generation restart | [`DecodeGuard` and `replay`](transfer/longbench_guard_on/core.py) check Rep4 at midpoint and completion. [`resolve_rankkv`](transfer/ruler13/protocol.py) uses the matching bare-host result when a complete trace triggers the guard. |
 | Score all 13 RULER tasks | [`contribution` and `aggregate`](transfer/ruler13/metrics.py) retain exact per-input fractions and check the upstream task score. |
 
-For LongBench scoring, run `python -m pip install jieba fuzzywuzzy rouge` in the [evaluation environment](../requirements.txt). The [third-party directory](transfer/third_party/) includes source records and licenses for LongBench, RULER and the kvpress implementation used for native SnapKV and CriticalKV. Obtain model weights and benchmark inputs under the respective upstream terms.
+For LongBench scoring, run `python -m pip install jieba fuzzywuzzy rouge` in the [evaluation environment](../requirements.txt). The [third-party directory](transfer/third_party/) includes source records and licenses for LongBench, RULER and the kvpress implementation used for SnapKV and CriticalKV. Obtain model weights and benchmark inputs under the respective upstream terms.
 
 To check RULER scoring with synthetic answers, run
 
