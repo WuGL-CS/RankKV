@@ -1,5 +1,7 @@
 # Reversing the Matthew Split in KV Retention
 
+**Guoli Wu and Zeyi Wen** · Hong Kong University of Science and Technology (Guangzhou)
+
 [Read the paper](RankKV.pdf) · [Download the LaTeX source](RankKV_source.tar.gz)
 
 The 36-page manuscript presents RankKV, a training-free method for reranking

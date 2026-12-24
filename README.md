@@ -102,6 +102,6 @@ The repository includes sample IDs and aggregate measurements. Obtain datasets a
 
 ## Citation and license
 
-If you use RankKV in your research, please cite [*Reversing the Matthew Split in KV Retention*](paper/RankKV.pdf) and record the Git commit you evaluated.
+If you use RankKV in your research, please cite [*Reversing the Matthew Split in KV Retention*](paper/RankKV.pdf) by Guoli Wu and Zeyi Wen. Include the Git commit you evaluated.
 
 The RankKV code is released under the [MIT License](LICENSE). The included [LongBench](reproduction/transfer/third_party/longbench/LICENSE), [RULER](reproduction/transfer/third_party/ruler_official/LICENSE) and [kvpress](reproduction/transfer/third_party/kvpress_official/LICENSE) components retain their upstream licenses.
