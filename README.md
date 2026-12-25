@@ -3,11 +3,13 @@
 </h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.41245"><img src="assets/badges/paper.svg" alt="Paper · Accepted at ICLR 2027"></a>
+  <a href="https://arxiv.org/abs/2612.41245"><img src="assets/badges/paper.svg" alt="Paper · PDF"></a>
   <a href="docs/quickstart.md"><img src="assets/badges/quickstart.svg" alt="Quickstart · CPU"></a>
   <a href="docs/paired.md"><img src="assets/badges/experiments.svg" alt="Experiments · Paired"></a>
   <a href="results/README.md"><img src="assets/badges/results.svg" alt="Results · CSV"></a>
 </p>
+
+<p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 **RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
@@ -100,6 +102,6 @@ The repository includes sample IDs and aggregate measurements. Obtain datasets a
 
 ## Citation and license
 
-If you use RankKV in your research, please cite [*Reversing the Matthew Split in KV Retention*](paper/RankKV.pdf) by Guoli Wu and Zeyi Wen. Include the Git commit you evaluated.
+If you use RankKV in your research, please cite [*Reversing the Matthew Split in KV Retention*](https://arxiv.org/abs/2612.41245) by Guoli Wu and Zeyi Wen. Include the Git commit you evaluated.
 
 The RankKV code is released under the [MIT License](LICENSE). The included [LongBench](reproduction/transfer/third_party/longbench/LICENSE), [RULER](reproduction/transfer/third_party/ruler_official/LICENSE) and [kvpress](reproduction/transfer/third_party/kvpress_official/LICENSE) components retain their upstream licenses.
