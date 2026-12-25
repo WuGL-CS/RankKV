@@ -3,9 +3,9 @@
 </h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.41245"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/paper.svg?v=910c96d" alt="Paper · PDF"></a>
+  <a href="https://arxiv.org/abs/2612.41245"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/paper.png?v=pngfix1" width="126" height="28" alt="Paper · PDF"></a>
   <a href="docs/quickstart.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/quickstart.svg?v=910c96d" alt="Quickstart · CPU"></a>
-  <a href="docs/paired.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/experiments.svg?v=910c96d" alt="Experiments · Paired"></a>
+  <a href="docs/paired.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/experiments.png?v=pngfix1" width="156" height="28" alt="Experiments · Paired"></a>
   <a href="results/README.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/results.svg?v=910c96d" alt="Results · CSV"></a>
 </p>
 
@@ -15,7 +15,7 @@
 
 [![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/method.png?v=910c96d)](assets/figures/method.png)
 
-**[Figure 2](paper/RankKV.pdf) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
+**[Figure 2](https://arxiv.org/abs/2612.41245) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
 
 ## Try one eviction
 
@@ -67,7 +67,7 @@ The **Full-Referenced Index (FRI)** combines task score, factual recall and sour
 | At least 10% | +0.110 | +0.095 | +0.141 |
 | Less than 2% | −0.036 | −0.022 | −0.034 |
 
-These are mean **per-prompt** changes in FRI, pooled across tasks within each model. [Section 6](paper/RankKV.pdf) gives the group sizes and component scores.
+These are mean **per-prompt** changes in FRI, pooled across tasks within each model. [Section 6](https://arxiv.org/abs/2612.41245) gives the group sizes and component scores.
 
 ### Paired controls and transfer
 

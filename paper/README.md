@@ -2,7 +2,7 @@
 
 **Guoli Wu and Zeyi Wen** · Hong Kong University of Science and Technology (Guangzhou)
 
-[Read the paper](RankKV.pdf) · [Download the LaTeX source](RankKV_source.tar.gz)
+[Read the paper](https://arxiv.org/abs/2612.41245) · [Download the PDF](https://arxiv.org/pdf/2612.41245) · [Download the LaTeX source](RankKV_source.tar.gz)
 
 The 36-page manuscript presents RankKV, a training-free method for reranking
 the tokens retained by a KV-cache compressor. Sections 4 and 5 describe the
