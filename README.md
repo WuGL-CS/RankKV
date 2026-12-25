@@ -9,6 +9,8 @@
   <a href="results/README.md"><img src="assets/badges/results.svg" alt="Results · CSV"></a>
 </p>
 
+<p align="center"><strong>Accepted at ICLR 2027</strong> · <a href="https://arxiv.org/abs/2612.41245">arXiv</a></p>
+
 **RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
 [![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](assets/figures/method.png)](assets/figures/method.png)
