@@ -1,19 +1,19 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/rankkv.svg?v=910c96d" width="100%" alt="RankKV — Reversing the Matthew Split in KV Retention">
+  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/rankkv.png?v=pngfix2" width="100%" alt="RankKV — Reversing the Matthew Split in KV Retention">
 </h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.41245"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/paper.png?v=pngfix1" width="126" height="28" alt="Paper · PDF"></a>
-  <a href="docs/quickstart.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/quickstart.svg?v=910c96d" alt="Quickstart · CPU"></a>
-  <a href="docs/paired.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/experiments.png?v=pngfix1" width="156" height="28" alt="Experiments · Paired"></a>
-  <a href="results/README.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/results.svg?v=910c96d" alt="Results · CSV"></a>
+  <a href="https://arxiv.org/abs/2612.41245"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/paper.png?v=pngfix2" width="126" height="28" alt="Paper · PDF"></a>
+  <a href="docs/quickstart.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/quickstart.png?v=pngfix2" width="156" height="28" alt="Quickstart · CPU"></a>
+  <a href="docs/paired.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/experiments.png?v=pngfix2" width="156" height="28" alt="Experiments · Paired"></a>
+  <a href="results/README.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/results.png?v=pngfix2" width="126" height="28" alt="Results · CSV"></a>
 </p>
 
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 **RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
-[![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/method.png?v=910c96d)](assets/figures/method.png)
+[![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/method.png?v=pngfix2)](assets/figures/method.png)
 
 **[Figure 2](https://arxiv.org/abs/2612.41245) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
 
@@ -45,7 +45,7 @@ In this [eight-token example](examples/quickstart.py), token 4 has lower attenti
 3. **Rerank.** The [selector](rankkv/algorithm.py) finds the largest tested weight $\mu$ that satisfies the floor. The [information score](rankkv/info_value.py) $v_i$ uses value-vector norms, blended with token rarity at the first layer.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/selector_equation.svg?v=910c96d" width="520" alt="r_i equals a_i plus mu v_i; S equals TopB of r; the attention score of S is at least delta times the host score of S star.">
+  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/selector_equation.png?v=pngfix2" width="520" alt="r_i equals a_i plus mu v_i; S equals TopB of r; the attention score of S is at least delta times the host score of S star.">
 </p>
 
 The [generation runner](scripts/run_headroom.py) also checks for repeated four-grams. When repetition exceeds the length-dependent threshold, generation restarts with the base compressor.
@@ -56,7 +56,7 @@ The [generation runner](scripts/run_headroom.py) also checks for repeated four-g
 
 At **50% KV retention**, the average change is positive for each model. The largest gain is on Llama-3.1-8B with SnapKV on QMSum. Five of the 24 Qwen comparisons are negative, all with PyramidKV or Ada-SnapKV.
 
-[![Figure 4. Mean changes in FRI across 12 cells per model are +0.031 for Llama-3.1-8B, +0.018 for Qwen2.5-14B and +0.014 for Qwen3-32B.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/summary.svg?v=910c96d)](assets/figures/summary.csv)
+[![Figure 4. Mean changes in FRI across 12 cells per model are +0.031 for Llama-3.1-8B, +0.018 for Qwen2.5-14B and +0.014 for Qwen3-32B.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/summary.png?v=pngfix2)](assets/figures/summary.csv)
 
 The **Full-Referenced Index (FRI)** combines task score, factual recall and source support relative to Full KV. Each cell compares RankKV with its host on the same prompts. [Figure data](assets/figures/summary.csv) · [Scoring details](results/README.md#paired-comparisons) · [Render the figure](scripts/render_summary.py)
 
