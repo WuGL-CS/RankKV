@@ -3,13 +3,11 @@
 </h1>
 
 <p align="center">
-  <a href="paper/RankKV.pdf"><img src="assets/badges/paper.svg" alt="Paper · PDF"></a>
+  <a href="https://arxiv.org/abs/2612.41245"><img src="assets/badges/paper.svg" alt="Paper · Accepted at ICLR 2027"></a>
   <a href="docs/quickstart.md"><img src="assets/badges/quickstart.svg" alt="Quickstart · CPU"></a>
   <a href="docs/paired.md"><img src="assets/badges/experiments.svg" alt="Experiments · Paired"></a>
   <a href="results/README.md"><img src="assets/badges/results.svg" alt="Results · CSV"></a>
 </p>
-
-<p align="center"><strong>Accepted at ICLR 2027</strong> · <a href="https://arxiv.org/abs/2612.41245">arXiv</a></p>
 
 **RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
@@ -44,11 +42,9 @@ In this [eight-token example](examples/quickstart.py), token 4 has lower attenti
 2. **Set the floor.** The Gini coefficient of the scores in $S^*$ selects a [coverage floor](assets/bins/keep_gini_quartile_bins_v2.json) of 1.00, 0.95, 0.90 or 0.85. More concentrated attention allows more room for swaps.
 3. **Rerank.** The [selector](rankkv/algorithm.py) finds the largest tested weight $\mu$ that satisfies the floor. The [information score](rankkv/info_value.py) $v_i$ uses value-vector norms, blended with token rarity at the first layer.
 
-$$
-r_i = a_i + \mu v_i, \qquad
-S = \operatorname{TopB}(r), \qquad
-\sum_{i\in S} a_i \geq \delta \sum_{i\in S^*} a_i .
-$$
+<p align="center">
+  <img src="assets/figures/selector_equation.svg" width="520" alt="r_i equals a_i plus mu v_i; S equals TopB of r; the attention score of S is at least delta times the host score of S star.">
+</p>
 
 The [generation runner](scripts/run_headroom.py) also checks for repeated four-grams. When repetition exceeds the length-dependent threshold, generation restarts with the base compressor.
 
