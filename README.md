@@ -3,7 +3,7 @@
 </h1>
 
 <p align="center">
-  <a href="paper/RankKV.pdf"><img src="assets/badges/paper.svg" alt="Paper · PDF"></a>
+  <a href="paper/RankKV.pdf"><img src="https://arxiv.org/pdf/2612.41245" alt="Paper · PDF"></a>
   <a href="docs/quickstart.md"><img src="assets/badges/quickstart.svg" alt="Quickstart · CPU"></a>
   <a href="docs/paired.md"><img src="assets/badges/experiments.svg" alt="Experiments · Paired"></a>
   <a href="results/README.md"><img src="assets/badges/results.svg" alt="Results · CSV"></a>
