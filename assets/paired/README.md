@@ -1,6 +1,6 @@
 # Paired summarization prompts
 
-Use [300/](300/) for the paired controls in the [paper](../../paper/RankKV.pdf).
+Use [300/](300/) for the paired controls in the [paper](https://arxiv.org/pdf/2612.41245#page=9).
 All 12 model and compressor combinations use the same 300 prompts. Several
 QMSum queries can refer to one meeting, so these prompts cover 249 distinct
 source documents. The main summarization experiments use the larger task

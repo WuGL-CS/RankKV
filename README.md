@@ -1,21 +1,21 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/rankkv.png?v=pngfix2" width="100%" alt="RankKV — Reversing the Matthew Split in KV Retention">
+  <a href="https://arxiv.org/abs/2612.41245"><img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/figures/rankkv.png" width="100%" alt="RankKV — Reversing the Matthew Split in KV Retention"></a>
 </h1>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2612.41245"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/paper.png?v=pngfix2" width="126" height="28" alt="Paper · PDF"></a>
-  <a href="docs/quickstart.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/quickstart.png?v=pngfix2" width="156" height="28" alt="Quickstart · CPU"></a>
-  <a href="docs/paired.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/experiments.png?v=pngfix2" width="156" height="28" alt="Experiments · Paired"></a>
-  <a href="results/README.md"><img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/badges/results.png?v=pngfix2" width="126" height="28" alt="Results · CSV"></a>
+  <a href="https://arxiv.org/pdf/2612.41245"><img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/badges/paper.png" width="126" height="28" alt="Paper · PDF"></a>
+  <a href="docs/quickstart.md"><img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/badges/quickstart.png" width="156" height="28" alt="Quickstart · CPU"></a>
+  <a href="docs/paired.md"><img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/badges/experiments.png" width="156" height="28" alt="Experiments · Paired"></a>
+  <a href="results/README.md"><img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/badges/results.png" width="126" height="28" alt="Results · CSV"></a>
 </p>
 
 <p align="center"><strong>Accepted at ICLR 2027</strong></p>
 
 **RankKV reranks tokens at a fixed KV cache budget, without training.** It works with H2O, PyramidKV, SnapKV and Ada-SnapKV. When frequent words dominate attention, RankKV can recover a date or a number while preserving a minimum share of the original attention score.
 
-[![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/method.png?v=pngfix2)](assets/figures/method.png)
+[![Figure 2 from the paper. The top panel shows two token swaps. The lower panels show how RankKV searches for a feasible weight and sets the attention floor from the Gini coefficient.](https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/figures/method.png)](https://arxiv.org/pdf/2612.41245#page=5)
 
-**[Figure 2](https://arxiv.org/abs/2612.41245) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
+**[Figure 2](https://arxiv.org/pdf/2612.41245#page=5) · How RankKV works.** In panel (a), RankKV replaces two occurrences of “of” with **1987** and **12%**. Both selections use seven slots. The blue points in (b) meet the coverage floor set in (c).
 
 ## Try one eviction
 
@@ -45,7 +45,7 @@ In this [eight-token example](examples/quickstart.py), token 4 has lower attenti
 3. **Rerank.** The [selector](rankkv/algorithm.py) finds the largest tested weight $\mu$ that satisfies the floor. The [information score](rankkv/info_value.py) $v_i$ uses value-vector norms, blended with token rarity at the first layer.
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/selector_equation.png?v=pngfix2" width="520" alt="r_i equals a_i plus mu v_i; S equals TopB of r; the attention score of S is at least delta times the host score of S star.">
+  <img src="https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/figures/selector_equation.png" width="520" alt="r_i equals a_i plus mu v_i; S equals TopB of r; the attention score of S is at least delta times the host score of S star.">
 </p>
 
 The [generation runner](scripts/run_headroom.py) also checks for repeated four-grams. When repetition exceeds the length-dependent threshold, generation restarts with the base compressor.
@@ -56,7 +56,7 @@ The [generation runner](scripts/run_headroom.py) also checks for repeated four-g
 
 At **50% KV retention**, the average change is positive for each model. The largest gain is on Llama-3.1-8B with SnapKV on QMSum. Five of the 24 Qwen comparisons are negative, all with PyramidKV or Ada-SnapKV.
 
-[![Figure 4. Mean changes in FRI across 12 cells per model are +0.031 for Llama-3.1-8B, +0.018 for Qwen2.5-14B and +0.014 for Qwen3-32B.](https://raw.githubusercontent.com/WuGL-CS/RankKV/main/assets/figures/summary.png?v=pngfix2)](assets/figures/summary.csv)
+[![Figure 4. Mean changes in FRI across 12 cells per model are +0.031 for Llama-3.1-8B, +0.018 for Qwen2.5-14B and +0.014 for Qwen3-32B.](https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/assets/figures/summary.png)](assets/figures/summary.csv)
 
 The **Full-Referenced Index (FRI)** combines task score, factual recall and source support relative to Full KV. Each cell compares RankKV with its host on the same prompts. [Figure data](assets/figures/summary.csv) · [Scoring details](results/README.md#paired-comparisons) · [Render the figure](scripts/render_summary.py)
 
@@ -67,7 +67,7 @@ The **Full-Referenced Index (FRI)** combines task score, factual recall and sour
 | At least 10% | +0.110 | +0.095 | +0.141 |
 | Less than 2% | −0.036 | −0.022 | −0.034 |
 
-These are mean **per-prompt** changes in FRI, pooled across tasks within each model. [Section 6](https://arxiv.org/abs/2612.41245) gives the group sizes and component scores.
+These are mean **per-prompt** changes in FRI, pooled across tasks within each model. [Section 6](https://arxiv.org/pdf/2612.41245#page=7) gives the group sizes and component scores.
 
 ### Paired controls and transfer
 
@@ -96,7 +96,7 @@ python3 scripts/render_summary.py --check
 | Prepare paired experiments and score local runs | [Job generator and settings](docs/paired.md) | Python for setup and scoring, GPU for inference |
 | Check the published comparisons | [Results and metric definitions](results/README.md) | Python |
 | Adapt LongBench or RULER evaluation | [Scorers and generation components](reproduction/README.md#benchmark-components) | Upstream data and model integration |
-| Rebuild the paper | [Source archive and build instructions](paper/README.md) | TeX Live |
+| Read or rebuild the paper | [PDF](https://arxiv.org/pdf/2612.41245) · [PDF mirror](https://cdn.jsdelivr.net/gh/WuGL-CS/RankKV@63c353de421bae92526ce0d60cc40b8a91a5eab1/paper/RankKV.pdf) · [LaTeX source](paper/README.md) | TeX Live to rebuild |
 
 The repository includes sample IDs and aggregate measurements. Obtain datasets and weights under their upstream terms. Regenerating individual outputs and bootstrap intervals requires running the models.
 
