@@ -615,7 +615,7 @@ def test_pareto_dose_band_policy_requires_target():
         pass
 
 
-# --- Window mode (猜想3: Gini-gated 回马枪) ---
+# --- Gini-gated window selection ---
 
 
 def _powerlaw_keep(n: int, b: int, seed: int = 0):
@@ -675,7 +675,7 @@ def test_window_contest_size_and_ndcg_invariant():
     # swap_count = tokens entering keep from the evict zone
     winners_evict = np.setdiff1d(out, s_star, assume_unique=False)
     assert len(winners_evict) == meta["swap_count"]
-    assert meta["keep_div"] <= meta["w_ratio"] + 1e-9  # 复活数 <= W
+    assert meta["keep_div"] <= meta["w_ratio"] + 1e-9  # At most W tokens can enter.
     assert meta["swap_yield"] == meta["swap_ratio"]  # compat alias (evict denom)
 
 

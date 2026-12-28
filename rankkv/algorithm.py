@@ -1248,22 +1248,23 @@ def rankkv_window_single_layer(
     w_fixed: float | None = None,
     return_meta: bool = False,
 ) -> np.ndarray | tuple[np.ndarray, dict]:
-    """Window-mode (猜想3) per-layer selection: Gini-gated 回马枪. No delta, no bisection.
+    """Rerank a per-layer candidate window without a delta threshold or bisection.
 
     keep = top-B by attention ``a`` (H2O S*). ``a`` must be **raw cumulative attention**
     on the middle region (not min-max normalized). ``g = Gini(a[keep])`` (keep-region monopoly).
     - ``w_fixed`` set: ``W = floor(w_fixed * B)`` (fixed window ratio, skips Gini scaling).
-    - else ``g < g0`` -> ``W = 0`` (pure H2O, no 回马枪).
+    - else ``g < g0`` -> ``W = 0`` (keep the H2O selection).
     - else ``w = w_cap * clip((g - g0) / (g1 - g0), 0, 1) ** p``, ``W = floor(w * B)``.
-    回马枪: candidates = keep-tail W (W smallest-``a`` in keep) ∪ entire evict zone;
-    top-W by ``v`` win; final keep = (keep − keep-tail) ∪ winners.
+
+    The W retained tokens with the lowest attention compete with all evicted
+    tokens for W slots. Select the W candidates with the highest ``v`` scores.
 
     NDCG guarantee (no delta): displaced tokens are the smallest-``a`` W of keep, so their
     attention mass ≤ (W/B)·Σ_{S*}; thus ``set_ndcg = a[final].sum() / a_ideal ≥ 1 - W/B ≥ 1 - w_cap``.
 
     Diagnostics meta: ``keep_gini``, ``w_ratio = W/B``, ``set_ndcg``, ``swap_count`` (tokens
-    entering keep from evict), ``swap_yield = swap_count / evict`` (回马枪收益率, = existing
-    ``swap_ratio`` for compat), ``keep_div = swap_count / B`` (final-vs-S* divergence).
+    entering keep from evict), ``swap_yield = swap_count / evict`` (also returned as
+    ``swap_ratio``), ``keep_div = swap_count / B`` (final-vs-S* divergence).
     """
     a = np.asarray(a, dtype=float)
     v = np.asarray(v, dtype=float)
@@ -1331,7 +1332,7 @@ def rankkv_window_single_layer(
             return out, m
         return out
 
-    # 回马枪 contest: keep-tail W (min a) ∪ entire evict, top-W by v.
+    # Rerank the bottom W retained tokens and all evicted tokens by v.
     keep_idx = s_star
     evict_mask = np.ones(n, dtype=bool)
     evict_mask[keep_idx] = False

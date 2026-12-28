@@ -237,9 +237,9 @@ def test_prefill_schedule_memory_per_layer_lower(gpu_model_and_tokenizer, qmsum_
 def test_legacy_vs_batched_transfer_per_layer_schedule(
     gpu_model_and_tokenizer, qmsum_prompt
 ):
-    """Plan §3: legacy vs batched_transfer_v1 under *unchanged* per_layer schedule.
+    """Compare legacy and batched_transfer_v1 with the same per_layer schedule.
 
-    Only the D2H timing differs; generated text + keep masks must be exact.
+    Only the device-to-host transfer timing changes. Text and keep masks must match.
     """
     model, tokenizer = gpu_model_and_tokenizer
     flag = "RANKKV_BATCHED_TRANSFER"

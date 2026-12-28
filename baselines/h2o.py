@@ -18,8 +18,7 @@ Policy summary:
   (first ``sink_size``) and local (last ``local_size``) positions are protected
   by default, matching StreamingLLM-style protection adopted by the official
   H2O code.
-- Layer scope: this policy maintains *one* keep mask shared across layers
-  (global eviction). Per-layer / per-head eviction is a follow-up.
+- Global eviction uses one keep mask shared across layers and heads.
 """
 
 from __future__ import annotations

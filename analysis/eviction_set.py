@@ -1,13 +1,10 @@
 """Eviction-set analysis: quantify how many high-IDF tokens fall in the eviction zone.
 
-This module provides the second line of evidence for Phase 1 beyond the
-driving-Spearman statistic. The Spearman between attention and IDF inside the
-eviction zone is a global rank-order test and can be diluted by structurally
-prominent tokens even when the attention-monopoly mechanism is active. A more
-direct diagnostic is:
-
-    Among the top-k highest-IDF tokens in the context, what fraction ends up
-    in the eviction zone (bottom-(1 - ratio) by attention)?
+The Spearman correlation between attention and IDF measures rank order
+across the eviction zone. Structurally prominent tokens can dilute this
+correlation even when attention monopoly is present. This module measures
+the fraction of high-IDF tokens in the context that fall in the eviction
+zone (the bottom 1 - ratio by attention).
 
 If attention and IDF were independent this fraction would be close to
 (1 - ratio). Values noticeably above (1 - ratio) are the set-level signature of
